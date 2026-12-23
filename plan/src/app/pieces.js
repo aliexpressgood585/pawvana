@@ -47,7 +47,24 @@ const wardrobe = (w, d, h) => { const n = Math.max(1, Math.round(w / .5)), p = [
 const laptop = (x, y, z) => [[R, x, y, z, .32, .014, .22, 'metal'], [R, x, y + .012, z - .115, .32, .21, .01, 'screen', { t: .22 }]];
 const deskLamp = (x, y, z) => [[C, x, y, z, .15, .015, .15, 'metal'], [C, x, y, z, .012, .38, .012, 'metal'], [V, x, y + .36, z, .2, .1, .2, 'metal', { f: DOME }]];
 
+// two beds, one above the other, with drawers in the stairs; the stairs climb towards the wall
+const bunk = (w, d, h, right) => { const sw = Math.min(.56, Math.max(.42, w * .19)), bl = Math.max(1.3, w - sw), k = right ? 1 : -1, x0 = -k * sw / 2, xs = k * (w / 2 - sw / 2), foot = x0 + k * bl / 2, head = x0 - k * bl / 2, yT = Math.max(.95, h - .4), T = .075, p = [];
+  for (const x of [foot - k * T / 2, head + k * T / 2]) for (const z of [-d / 2 + T / 2, d / 2 - T / 2]) p.push([R, x, 0, z, T, yT, T, 'paint']);
+  for (const y of [yT - .2, .28]) { for (const z of [-d / 2 + .03, d / 2 - .03]) p.push([R, x0, y, z, bl - T, y > .5 ? .2 : .1, .045, 'paint']); for (const x of [foot - k * .03, head + k * .03]) p.push([R, x, y, 0, .045, y > .5 ? .2 : .1, d - T, 'paint']); }
+  p.push([B, x0, yT - .17, 0, bl - .08, .03, d - .08, 'paint'], [B, x0, .04, -.02, bl - .06, .25, d - .1, 'paint'], [B, x0, .5, -d / 2 + .02, bl - T, yT - .7, .018, 'paint']);
+  const dn = Math.max(2, Math.round(bl / .75)), dw = (bl - .16) / dn; for (let i = 0; i < dn; i++) { const x = x0 + (i - (dn - 1) / 2) * dw; p.push([R, x, .05, d / 2 - .06, dw - .012, .21, .03, 'paint2'], [R, x, .165, d / 2 - .036, .11, .014, .018, 'handle']); }
+  for (const y of [yT - .12, .32]) { const L = bl - .16, D = d - .15, q = y + .15; p.push([Q, x0, y, 0, L, .16, D, 'white', { r: .05, p: .008 }], [Q, x0 + k * L * .13, q - .035, 0, L * .6, .075, D + .012, 'linen', { r: .034, p: .014 }], [Q, x0 + k * L * .36, q - .02, 0, L * .15, .085, D + .02, 'velvet', { r: .034, p: .012 }]);
+    const px = head + k * .3; p.push([Q, px, q - .01, 0, .36, .13, Math.min(.62, D * .8), 'white', { r: .055, p: .04 }], [Q, head + k * .18, q + .07, -D * .2, .1, .3, .38, 'linen', { r: .04, p: .035, z: k * .38 }], [Q, head + k * .2, q + .06, D * .19, .09, .26, .32, 'velvet', { r: .036, p: .032, z: k * .44 }]); }
+  // padded guard: along the front, around the head, and half of the foot, where the stairs arrive
+  const ry = yT - .06, rh = h - ry, n = Math.max(6, Math.round((bl - .02) / .16)), cw = (bl - .02) / n, m = Math.max(3, Math.round((d - .12) / .16)), cz = (d - .12) / m, soft = { r: .042, p: .012 };
+  for (let i = 0; i < n; i++) p.push([Q, x0 + (i - (n - 1) / 2) * cw, ry, d / 2 - .05, cw - .004, rh, .088, 'velvet', soft]); for (let i = 0; i < m; i++) { const z = -d / 2 + .02 + (i + .5) * cz; p.push([Q, head + k * .05, ry, z, .088, rh, cz - .004, 'velvet', soft]); if (z > d * .08) p.push([Q, foot - k * .05, ry, z, .088, rh, cz - .004, 'velvet', soft]); }
+  // stairs
+  const N = Math.max(3, Math.round(yT / .29)) - 1, rise = yT / (N + 1), run = d / N, xo = k * (w / 2 - .02), H2 = .5; for (let i = 0; i < N; i++) { const top = rise * (i + 1), z = d / 2 - (i + .5) * run; p.push([B, xs, 0, z, sw - .012, top - .028, run, 'paint'], [R, xs, top - .028, z + .008, sw, .028, run + .016, 'wood'], [R, xs, top - rise + .022, z + run / 2 + .002, sw - .07, rise - .068, .018, 'paint2'], [R, xs, top - rise * .5 - .02, z + run / 2 + .018, .1, .014, .018, 'handle'], [R, xo, top, z, .03, H2 + .03, .03, 'paint']); }
+  p.push([G, xo, rise + H2, -d / 2 + run / 2, .045, rise * (N - 1) || .05, .045, 'paint', { k: 1, dx: 0, dz: d - run }]);
+  return { w, d, h, clear: .5, p }; };
+
 export const PIECES = {
+  bunk: (w = 2.56, d = 1, h = 1.85, right = false) => bunk(w, d, h, !!right),
   bed2: (w = 1.6, l = 2) => ({ ...bed(w, l, false), w, d: l }), sofa2: (w = 2.2, d = .95) => sofa(w, d),
   oval: (w = 1.2, d = .8, h = .75) => { const P = []; for (let i = 0; i < 64; i++) P.push([w / 2 * Math.cos(i * TAU / 64), d / 2 * Math.sin(i * TAU / 64)]); const m = Math.min(w, d); return { w, d, p: [['p', P, h - .035, .035, 'stone', .014], [V, 0, 0, 0, m * .56, h - .035, m * .56, 'metal', { f: [[0, 0], [1, 0], [1, .03], [.9, .05], [.34, .12], [.2, .3], [.18, .8], [.36, .97], [.5, 1], [0, 1]] }], ...(m > .5 && h > .6 ? tableware(0, h, 0) : m > .34 ? [[V, m * .08, h, 0, .1, .15, .1, 'ceramic2', { f: VASE2 }]] : [])] }; },
   desk2: (w = 1.2, d = .5, h = .75) => ({ w, d, p: [[R, 0, h - .035, 0, w, .035, d, 'veneer'], [B, -w / 2 + .02, 0, 0, .035, h - .035, d - .02, 'veneer'], [B, w / 2 - .02, 0, 0, .035, h - .035, d - .02, 'veneer'], [B, 0, h - .17, -.01, w - .08, .13, d - .06, 'veneer'], ...(w > .8 ? [...laptop(-w * .08, h, .02), ...deskLamp(w * .36, h, -d * .24), [B, -w * .38, h, -d * .2, .2, .24, .15, 'books']] : [[V, 0, h, 0, .1, .16, .1, 'ceramic2', { f: VASE }]])] }),
