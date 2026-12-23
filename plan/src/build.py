@@ -14,11 +14,13 @@ def worker(name,src,mod):
     # minify the worker on its own
     m=subprocess.run(['npx','esbuild',L+'src/'+name,'--minify','--target=safari16','--legal-comments=none'],cwd=L,check=True,capture_output=True,text=True).stdout
     open(L+f'src/{mod}.js','w').write('export default '+json.dumps(m,ensure_ascii=False)+';')
-worker('bake.js',0,'baketext');worker('texgen.js',0,'gentext')
+worker('bake.js',0,'baketext');worker('texgen.js',0,'gentext');worker('rt.js',0,'rttext')
 sub(L+'src/scene.js',[("const src = await (await fetch(new URL('./bake.js', import.meta.url))).text();","const src = BAKE;")])
 s=open(L+'src/scene.js').read();open(L+'src/scene.js','w').write("import BAKE from './baketext.js';\n"+s)
 sub(L+'src/textures.js',[("[await (await fetch(new URL('./texgen.js', import.meta.url))).text()]","[GEN]")])
 s=open(L+'src/textures.js').read();open(L+'src/textures.js','w').write("import GEN from './gentext.js';\n"+s)
+sub(L+'src/trace.js',[("js: await (await fetch(new URL('./rt.js', import.meta.url))).text(),","js: RT,")])
+s=open(L+'src/trace.js').read();open(L+'src/trace.js','w').write("import RT from './rttext.js';\n"+s)
 sub(L+'src/app.js',[
 ("const PDFJS = self.PLAN_PDFJS || 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';","const BASE = location.pathname.replace(/\\/?(index\\.html)?$/, '/'), PDFJS = BASE;"),
 ("fetch(`./p/${lock[1]}.bin`)","fetch(`${BASE}p/${lock[1]}.bin`)"),
@@ -62,7 +64,7 @@ import cairosvg;cairosvg.svg2png(url=O+'icon.svg',write_to=O+'icon.png',output_w
 for f in ['pdf.min.js','pdf.worker.min.js']:
     if not os.path.exists(O+f): shutil.copy(OUT+f,O+f)
 if not os.path.exists(O+'p'): shutil.copytree(OUT+'p',O+'p')
-shutil.copy(R+A+'/catalog.jpg',O+'catalog.jpg')
+for f in ('catalog.jpg','pt.wasm','font400.ttf','font700.ttf'): shutil.copy(R+A+'/'+f,O+f)
 os.makedirs(O+'draco',exist_ok=True)
 for f in ['draco_decoder.wasm','draco_wasm_wrapper.js','draco_decoder.js']: shutil.copy(L+'node_modules/three/examples/jsm/libs/draco/gltf/'+f,O+'draco/'+f)
 if not os.path.exists(O+'dwg'): shutil.copytree(OUT+'dwg',O+'dwg')

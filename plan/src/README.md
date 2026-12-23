@@ -22,14 +22,25 @@ On `localhost` the page exposes `window.__t` for browser tests.
 - `pieces.js`, `furniture.js`, `shapes.js`, `deco.js`, `catalog.js` furniture library.
 - `furn.js` furniture panel: catalogue, from a photo (`photo.js`), manufacturer GLB (`model.js`), moving and colouring.
 - `studio.js` finishes panel, studio details, client link (`link.js`), PDF booklet. `media.js` video, zip, PDF writer.
+- `trace.js` full render: collects the scene as triangles, runs `rt.js` workers around `pt.wasm`, exposure, white balance, tone curve.
+  `rendui.js` its window. The path tracer itself is `../render/pt.c`; `render/mk.sh` rebuilds `pt.wasm` (copy it to `app/`).
+  Quality `high` takes light that is seen only indirectly from the baked light map; `max` does so only from the second bounce on.
+- `joinery.js` how each cabinet, kitchen, bunk bed and door is built: boards, grooves, holes, fittings, checks, nesting. One model feeds
+  everything below. Item settings live in `item.j`, door settings in `op.j`, project settings in `plan.jn` (all cleaned by `cleanJ`).
+- `brep.js` exact solids and the STEP writer. `sheets.js` drawing sheets to PDF (vector), DXF, screen, and XLSX. `book.js` the carpenter's pages.
+- `shop.js` joinery window, `boom.js` exploded view, `doorfab.js` designed doors inside the walk.
+- `font400.ttf`, `font700.ttf` subset of IBM Plex Sans Hebrew (OFL), renamed as the licence asks.
 - `vault.js` projects and model files in IndexedDB.
 
 ## Done so far
 
 Automatic reading of PDF, DWG, DXF and scans; unit detection and size check; finishes per room; studio branding; client link;
-booklet, short films, walk film, stills, GLB export; furniture from a photo, from the catalogue and from GLB.
+booklet, short films, walk film, stills, GLB export; furniture from a photo, from the catalogue and from GLB;
+full render up to 4K; joinery plan with PDF, DXF, STEP and XLSX; door designer.
 
 ## Known gaps
 
+STEP was checked with OpenCascade (valid solids, no collisions), not in SolidWorks itself. STEP carries solids, not an editable feature history.
+Pieces built from the lines of a drawing (`raw`), photo boxes and GLB models have no joinery plan.
 One floor per file. Projects live only in the browser. GLB furniture does not travel in the client link.
 Not tested on a real iPhone, nor with a real floor plan in DWG. LibreDWG (`../dwg`) is GPL-3.0: check before selling.
