@@ -11,7 +11,7 @@ export function pickUnit({ span, arcs, declared, imperial }) {
   let best = null;
   for (const u of [0.001, 0.01, 1, 0.0254, 0.3048, 0.1]) {
     let s = 0;
-    const L = span * u;
+    const L = (typeof span === 'function' ? span(u) : span) * u;
     s += L >= 4 && L <= 90 ? 2 : L >= 2 && L <= 400 ? 0.5 : -5;
     if (arcs.length) {
       const ok = arcs.filter((r) => r * u > 0.55 && r * u < 1.3).length / arcs.length;
@@ -41,6 +41,10 @@ export function implausible(plan) {
   if (doors.length >= 2 && (med(doors) < 0.45 || med(doors) > 1.9)) return "doors";
   return null;
 }
+
+// text of a DXF: older files are in the Windows code page, newer ones in UTF-8. Decoded once, because these files are large.
+export function text(b) { const head = new TextDecoder("latin1").decode(b.slice(0, 6000)); if (/ANSI_1255/i.test(head) && !/AC10(2[1-9]|3\d)/.test(head)) { const t = new TextDecoder("windows-1255").decode(b); if (!/\u05f3[\u0090-\u00aa\u2019-\u2122]/.test(t.slice(0, 4e6)) || !new TextDecoder().decode(b.slice(0, 3e6)).match(/[\u05d0-\u05ea]{3}/)) return t; }
+  const t = new TextDecoder().decode(b); return t.includes("\ufffd") ? new TextDecoder("windows-1255").decode(b) : t; }
 
 /* ---------- DWG ---------- */
 export function dwgToDxf(buffer) {

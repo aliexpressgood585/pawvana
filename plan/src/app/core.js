@@ -23,7 +23,7 @@ export function sampleClean(p) {
   return {
     name: String(p.name || 'פרויקט'), h: clamp(num(p.h, 2.7), 2, 6), north: num(p.north, 0), walls,
     ops: (p.ops || []).filter(o => ids.has(o.w)).map(o => ({ id: String(o.id || uid()), w: o.w, p: num(o.p, 0), len: clamp(num(o.len, .9), .3, 12), type: ['door', 'window', 'slide', 'open', 'gdoor'].includes(o.type) ? o.type : 'door', sill: num(o.sill, 0), head: num(o.head, 2.1), flip: !!o.flip, side: !!o.side, j: cleanJ(o.j) })), jn: cleanJ(p.jn),
-    boxes: (p.boxes || []).map(b => ({ x: nn(b.x), y: nn(b.y), w: nn(b.w), d: nn(b.d), lo: nn(b.lo), hi: nn(b.hi) })), items: Array.isArray(p.items) ? p.items.slice(0, 400).map(i => ({ k: String(i.k), x: nn(i.x), y: nn(i.y), r: nn(i.r), a: (i.a || []).slice(0, 4).map(v => typeof v === 'boolean' ? v : nn(v)), p: i.k === 'raw' ? (i.p || []).slice(0, 200).map(part) : undefined, c: Array.isArray(i.c) ? i.c.slice(0, 4).map(nn) : undefined, flat: !!i.flat, m: cleanTint(i.m), ph: /^ph[a-z0-9]{1,12}$/.test(i.ph) ? i.ph : undefined, g: /^m[a-z0-9]{1,16}$/.test(i.g) ? i.g : undefined, e: Number.isFinite(i.e) ? clamp(i.e, 0, 6) : undefined, n: i.n ? String(i.n).slice(0, 40) : undefined, j: cleanJ(i.j) })) : null, style: String(p.style || ''), env: String(p.env || ''), face: num(p.face, 0), fin: cleanFin(p.fin), custom: cleanCustom(p.custom), photos: cleanPhotos(p.photos, p.items), deco: typeof p.deco === 'boolean' ? p.deco : undefined, level: num(p.level, 0), start: Array.isArray(p.start) ? p.start.slice(0, 3).map(nn) : null,
+    boxes: (p.boxes || []).map(b => ({ x: nn(b.x), y: nn(b.y), w: nn(b.w), d: nn(b.d), lo: nn(b.lo), hi: nn(b.hi), r: b.r ? 1 : undefined })), items: Array.isArray(p.items) ? p.items.slice(0, 400).map(i => ({ k: String(i.k), x: nn(i.x), y: nn(i.y), r: nn(i.r), a: (i.a || []).slice(0, 4).map(v => typeof v === 'boolean' ? v : nn(v)), p: i.k === 'raw' ? (i.p || []).slice(0, 200).map(part) : undefined, c: Array.isArray(i.c) ? i.c.slice(0, 4).map(nn) : undefined, flat: !!i.flat, m: cleanTint(i.m), ph: /^ph[a-z0-9]{1,12}$/.test(i.ph) ? i.ph : undefined, g: /^m[a-z0-9]{1,16}$/.test(i.g) ? i.g : undefined, e: Number.isFinite(i.e) ? clamp(i.e, 0, 6) : undefined, n: i.n ? String(i.n).slice(0, 40) : undefined, j: cleanJ(i.j) })) : null, style: String(p.style || ''), env: String(p.env || ''), face: num(p.face, 0), fin: cleanFin(p.fin), custom: cleanCustom(p.custom), photos: cleanPhotos(p.photos, p.items), deco: typeof p.deco === 'boolean' ? p.deco : undefined, level: num(p.level, 0), start: Array.isArray(p.start) ? p.start.slice(0, 3).map(nn) : null,
     labels: (p.labels || []).map(l => ({ id: String(l.id || uid()), x: num(l.x, 0), y: num(l.y, 0), name: String(l.name || '').slice(0, 40) }))
   };
 }
@@ -46,8 +46,8 @@ export function samplePlan() {
 
 export function roomType(n) {
   const T = [['bath', /רחצ|אמבט|שירות|מקלח|bath|toilet|wc|shower/i], ['kitchen', /מטבח|kitchen/i], ['dining', /אוכל|dining/i], ['balcony', /מרפסת|גינה|פטיו|balcon|terrace|patio/i],
-    ['living', /סלון|מגורים|אורחים|living|lounge|salon|פינת ישיבה|לאונג|המתנה|קבלה|reception/i], ['office', /עבודה|משרד|office|study/i], ['store', /מחסן|ארונות|כביסה|שירותים|laundry|storage|closet/i],
-    ['hall', /מסדרון|מבואה|כניסה|פרוזדור|לובי|hall|corridor|entry|foyer/i], ['master', /הורים|master/i], ['bed', /חדר|שינה|ילדים|ממ|bed|room/i]];
+    ['living', /סלון|מגורים|אורחים|living|lounge|salon|פינת ישיבה|לאונג|המתנה|קבלה|reception/i], ['office', /עבודה|משרד|מנהל|הנהלה|מזכיר|אדמיניסט|ישיבות|office|study/i], ['store', /מחסן|ארונות|כביסה|שירותים|laundry|storage|closet/i],
+    ['big', /היכל|תפילה|מדרש|אולם|אודיטור|עזרת|ספרי|סיפרי|חלל כפול|auditor|sanctuary|gallery|library/i], ['lift', /מעלית|elevator|\blift/i], ['steps', /מדרגות|stairs/i], ['hall', /רחבת|רחבה|מסדרון|מבואה|כניסה|פרוזדור|לובי|hall|corridor|entry|foyer/i], ['master', /הורים|master/i], ['bed', /חדר|שינה|ילדים|ממ|bed|room/i]];
   for (const [t, r] of T) if (r.test(n)) return t;
   return 'other';
 }
@@ -67,7 +67,8 @@ export function wallExt(plan) { // extension at each end so L corners close; fre
         const q = segDist(x, y, o), b = wallInfo(o), cross = Math.abs(a.ux * b.uy - a.uy * b.ux);
         if (q.d > o.t / 2 + .03) continue;
         free[k] = false;
-        if (cross > .2 && (q.s < .06 || q.s > q.L - .06)) e[k] = Math.max(e[k], o.t / 2);
+        if (!(q.s < .06 || q.s > q.L - .06)) continue; const sg = (k ? 1 : -1) * (q.s < q.L / 2 ? 1 : -1), cs = (a.ux * b.ux + a.uy * b.uy) * sg; // turn at the joint: 1 straight on, 0 square
+        if (cross > .97) e[k] = Math.max(e[k], o.t / 2); else if (cross > .015) e[k] = Math.max(e[k], clamp((o.t - w.t * cs) / 2 / cross, 0, Math.max(o.t, w.t) * .75));
       }
     });
     out[w.id] = { e0: e[0], e1: e[1], f0: free[0], f1: free[1] };

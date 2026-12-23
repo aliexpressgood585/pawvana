@@ -17,6 +17,8 @@ On `localhost` the page exposes `window.__t` for browser tests.
 
 - `app.js` page wiring, opening files, saving. `index.html` markup and styles.
 - `reader.js`, `normal.js`, `recognise.js`, `pdfread.js`, `dxfread.js` drawing to plan. `plus.js` units, DWG, scan tracing.
+- `split.js` a CAD file with a whole project: finds the separate drawings, tells plans from sections and elevations, names them, reads the storey height from the level marks.
+- `free.js` walls at any angle and on arcs, for files with named layers. Used when more than 5% of the wall lines are not square to the building (`slant` in `reader.js`); the grid engine in `reader.js` does the rest. Arcs become short straight walls.
 - `core.js` plan geometry and `sampleClean` (every stored or received plan passes through it).
 - `scene.js` 3D engine, light, reflections, tour, film. `bake.js` light worker. `texgen.js`, `textures.js`, `finishes.js` materials.
 - `pieces.js`, `furniture.js`, `shapes.js`, `deco.js`, `catalog.js` furniture library.
