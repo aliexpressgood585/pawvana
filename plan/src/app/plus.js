@@ -48,7 +48,7 @@ export function dwgToDxf(buffer) {
   if (/SECTION/.test(head)) return Promise.resolve(new Uint8Array(buffer)); // DXF saved with a .dwg name
   if (!/^AC1/.test(head)) return Promise.reject(new Error("dwg-format"));
   return new Promise((ok, no) => {
-    const w = new Worker(new URL("./dwg/worker.js", import.meta.url), { type: "module" });
+    const w = new Worker(new URL("dwg/worker.js", new URL(location.pathname.replace(/\/?(index\.html)?$/, "/"), location.href)), { type: "module" });
     const end = (f, v) => (clearTimeout(t), w.terminate(), f(v));
     const t = setTimeout(() => end(no, new Error("dwg-timeout")), 90000);
     w.onmessage = (e) => (e.data.dxf ? end(ok, new Uint8Array(e.data.dxf)) : end(no, new Error("dwg-read")));

@@ -1,0 +1,12 @@
+{
+  "name": "plan-to-tour",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@fontsource/ibm-plex-sans-hebrew": "5.3.1",
+    "@fontsource/miriam-libre": "5.3.1",
+    "esbuild": "0.28.2",
+    "mp4-muxer": "5.2.2",
+    "three": "0.160.0"
+  }
+}

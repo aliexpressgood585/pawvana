@@ -1,0 +1,34 @@
+// Vector content of a PDF page: every line, fill and text, with its AutoCAD layer. Page points, y down.
+export async function extract(doc, no, OPS) {
+  const page = await doc.getPage(no), vp = page.getViewport({ scale: 1 }), ol = await page.getOperatorList(), names = {};
+  try { const oc = await doc.getOptionalContentConfig(), g = oc.getGroups() || {}; for (const k in g) names[k] = g[k].name; } catch { }
+  const mul = (m, n) => [m[0] * n[0] + m[2] * n[1], m[1] * n[0] + m[3] * n[1], m[0] * n[2] + m[2] * n[3], m[1] * n[2] + m[3] * n[3], m[0] * n[4] + m[2] * n[5] + m[4], m[1] * n[4] + m[3] * n[5] + m[5]];
+  let S = { m: vp.transform, lw: 1, sc: '0,0,0', fc: '0,0,0', dash: false }; const st = [], lay = [], paths = []; let cur = null, gid = 0;
+  const col = a => Array.from(Object.values(a)).slice(0, 3).join(','), T = (x, y) => [S.m[0] * x + S.m[2] * y + S.m[4], S.m[1] * x + S.m[3] * y + S.m[5]];
+  // Arial text written by glyph number: the number is reliable, the attached code table often is not
+  const fixed = []; let F = null, fs = 1, tm = [1, 0, 0, 1, 0, 0], lm = tm, hs = 1; const glyph = c => c >= 0x2a0 && c <= 0x2ba ? String.fromCharCode(0x5d0 + c - 0x2a0) : c >= 3 && c <= 97 ? String.fromCharCode(c + 29) : null, say = L => { if (!F?.arial || !Array.isArray(L)) return; let s = '', w = 0; for (const g of L) { if (typeof g === 'number') { w -= g / 1000 * fs * hs; continue; } if (!g) continue; const c = glyph(g.originalCharCode); if (c == null) return; s += c; w += (g.width || 500) / 1000 * fs * hs; } if (!s.trim()) return; const m = mul(S.m, tm), l = Math.hypot(m[0], m[1]) || 1, ux = m[0] / l, uy = m[1] / l, h = fs * Math.hypot(m[2], m[3]); w *= l; fixed.push({ s: s.trim(), x: m[4], y: m[5], ux, uy, w, h, cx: m[4] + ux * w / 2 + uy * h * .33, cy: m[5] + uy * w / 2 - ux * h * .33 }); };
+  const paint = (stroke, fill, close) => { if (!cur) return; gid++; const k = Math.sqrt(Math.abs(S.m[0] * S.m[3] - S.m[1] * S.m[2])); for (const p of cur) { if (p.pts.length < 2) continue; if (close) p.closed = true; paths.push({ pts: p.pts, closed: p.closed, curved: p.curved, stroke, fill, sc: S.sc, fc: S.fc, lw: S.lw * k, dash: S.dash, layer: lay.length ? lay[lay.length - 1] || '' : '', g: gid }); } cur = null; };
+  for (let i = 0; i < ol.fnArray.length; i++) { const f = ol.fnArray[i], a = ol.argsArray[i];
+    switch (f) {
+      case OPS.beginText: tm = lm = [1, 0, 0, 1, 0, 0]; break; case OPS.setTextMatrix: tm = lm = Array.from(Array.isArray(a[0]) || a[0]?.length ? a[0] : a); break; case OPS.moveText: tm = lm = mul(lm, [1, 0, 0, 1, a[0], a[1]]); break; case OPS.setHScale: hs = a[0] > 3 ? a[0] / 100 : a[0]; break;
+      case OPS.setFont: { fs = a[1]; let q = null; try { q = page.commonObjs.get(a[0]); } catch { } F = { arial: !!q && /arial/i.test(q.name || '') && !!q.composite && /TrueType|CIDFontType2/i.test(q.type || q.subtype || 'TrueType') }; break; } case OPS.showText: say(a[0]); break;
+      case OPS.save: st.push({ ...S }); break; case OPS.restore: if (st.length) S = st.pop(); break;
+      case OPS.transform: S = { ...S, m: mul(S.m, a) }; break;
+      case OPS.paintFormXObjectBegin: st.push({ ...S }); if (a[0]) S = { ...S, m: mul(S.m, a[0]) }; break; case OPS.paintFormXObjectEnd: if (st.length) S = st.pop(); break;
+      case OPS.setLineWidth: S.lw = a[0]; break; case OPS.setDash: S.dash = !!(a[0] && a[0].length); break;
+      case OPS.setStrokeRGBColor: S.sc = col(a); break; case OPS.setFillRGBColor: S.fc = col(a); break; case OPS.setFillColorN: S.fc = 'pattern'; break;
+      case OPS.beginMarkedContentProps: lay.push(a[0] === 'OC' && a[1] ? names[a[1].id] ?? (a[1].ids ? names[a[1].ids[0]] : '') ?? '' : lay[lay.length - 1] || ''); break; case OPS.beginMarkedContent: lay.push(lay[lay.length - 1] || ''); break; case OPS.endMarkedContent: lay.pop(); break;
+      case OPS.constructPath: { const o = a[0], c = a[1]; let k = 0, p = null, q = [0, 0]; cur ||= [];
+        const start = (x, y) => { p = { pts: [T(x, y)], closed: false, curved: false }; cur.push(p); q = [x, y]; }, bez = (x1, y1, x2, y2, x3, y3) => { if (!p) start(q[0], q[1]); const n = 8; for (let t = 1; t <= n; t++) { const u = t / n, v = 1 - u; p.pts.push(T(v * v * v * q[0] + 3 * v * v * u * x1 + 3 * v * u * u * x2 + u * u * u * x3, v * v * v * q[1] + 3 * v * v * u * y1 + 3 * v * u * u * y2 + u * u * u * y3)); } p.curved = true; q = [x3, y3]; };
+        for (const op of o) { if (op === OPS.moveTo) { start(c[k], c[k + 1]); k += 2; } else if (op === OPS.lineTo) { if (!p) start(q[0], q[1]); p.pts.push(T(c[k], c[k + 1])); q = [c[k], c[k + 1]]; k += 2; } else if (op === OPS.curveTo) { bez(c[k], c[k + 1], c[k + 2], c[k + 3], c[k + 4], c[k + 5]); k += 6; } else if (op === OPS.curveTo2) { bez(q[0], q[1], c[k], c[k + 1], c[k + 2], c[k + 3]); k += 4; } else if (op === OPS.curveTo3) { bez(c[k], c[k + 1], c[k + 2], c[k + 3], c[k + 2], c[k + 3]); k += 4; }
+          else if (op === OPS.rectangle) { const [x, y, w, h] = c.slice(k, k + 4); k += 4; start(x, y); p.pts.push(T(x + w, y), T(x + w, y + h), T(x, y + h)); p.closed = true; q = [x, y]; p = null; } else if (op === OPS.closePath) { if (p) p.closed = true; } } break; }
+      case OPS.stroke: paint(true, false); break; case OPS.closeStroke: paint(true, false, true); break; case OPS.fill: case OPS.eoFill: paint(false, true, true); break; case OPS.fillStroke: case OPS.eoFillStroke: paint(true, true); break; case OPS.closeFillStroke: case OPS.closeEOFillStroke: paint(true, true, true); break; case OPS.endPath: cur = null; break;
+    } }
+  const tc = await page.getTextContent(), texts = [];
+  for (const t of tc.items) { const s = (t.str || '').trim(); if (!s) continue; const m = mul(vp.transform, t.transform), l = Math.hypot(m[0], m[1]) || 1, h = Math.hypot(m[2], m[3]), ux = m[0] / l, uy = m[1] / l; texts.push({ s, x: m[4], y: m[5], ux, uy, w: t.width, h, cx: m[4] + ux * t.width / 2 + uy * h * .33, cy: m[5] + uy * t.width / 2 - ux * h * .33 }); }
+  for (const t of fixed) { const i = texts.findIndex(q => Math.hypot(q.x - t.x, q.y - t.y) < Math.max(1, t.h * .3)); if (i >= 0) texts[i] = t; else texts.push(t); }
+  try { // AutoCAD draws its own SHX fonts as lines and keeps the words in comments
+    for (const a of await page.getAnnotations()) { const s = (a.contentsObj?.str || a.contents || '').trim(); if (!s || s.length > 60 || !/SHX/i.test(a.titleObj?.str || a.title || '')) continue; const q = vp.convertToViewportRectangle(a.rect), x0 = Math.min(q[0], q[2]), x1 = Math.max(q[0], q[2]), y0 = Math.min(q[1], q[3]), y1 = Math.max(q[1], q[3]), v = s.length > 1 && y1 - y0 > (x1 - x0) * 1.2, w = v ? y1 - y0 : x1 - x0, h = v ? x1 - x0 : y1 - y0, cx = (x0 + x1) / 2, cy = (y0 + y1) / 2; if (texts.some(t => t.s === s && Math.hypot(t.cx - cx, t.cy - cy) < h)) continue; texts.push({ s, ux: v ? 0 : 1, uy: v ? -1 : 0, x: v ? x1 : x0, y: y1, w, h, cx, cy }); }
+  } catch { }
+  return { w: vp.width, h: vp.height, paths, texts, pages: doc.numPages };
+}
