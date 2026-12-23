@@ -36,6 +36,7 @@ On `localhost` the page exposes `window.__t` for browser tests.
 
 Automatic reading of PDF, DWG, DXF and scans; unit detection and size check; finishes per room; studio branding; client link;
 booklet, short films, walk film, stills, GLB export; furniture from a photo, from the catalogue and from GLB;
+chair from a photo picks a rounded or a straight back by itself (`rounded` in `photo.js`), and can be switched in its panel;
 full render up to 4K; joinery plan with PDF, DXF, STEP and XLSX; door designer.
 
 ## Known gaps
