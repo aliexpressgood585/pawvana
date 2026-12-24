@@ -46,7 +46,7 @@ export function samplePlan() {
 
 export function roomType(n) {
   const T = [['bath', /רחצ|אמבט|שירות|מקלח|bath|toilet|wc|shower/i], ['kitchen', /מטבח|kitchen/i], ['dining', /אוכל|dining/i], ['balcony', /מרפסת|גינה|פטיו|balcon|terrace|patio/i],
-    ['living', /סלון|סטודיו|טרקלין|מגורים|אורחים|living|lounge|salon|פינת ישיבה|לאונג|המתנה|קבלה|reception/i], ['office', /עבודה|משרד|מנהל|הנהלה|מזכיר|אדמיניסט|ישיבות|office|study/i], ['store', /מחסן|מזווה|מזוה|pantry|ארונות|כביסה|שירותים|laundry|storage|closet/i],
+    ['living', /סלון|סטודיו|great room|family|טרקלין|מגורים|אורחים|living|lounge|salon|פינת ישיבה|לאונג|המתנה|קבלה|reception/i], ['office', /עבודה|משרד|מנהל|הנהלה|מזכיר|אדמיניסט|ישיבות|office|study/i], ['store', /מחסן|מזווה|מזוה|pantry|ארונות|כביסה|שירותים|laundry|storage|closet/i],
     ['big', /חנות|אולם תצוגה|shop|store\b|היכל|תפילה|מדרש|אולם|אודיטור|עזרת|ספרי|סיפרי|חלל כפול|auditor|sanctuary|gallery|library/i], ['lift', /מעלית|elevator|\blift/i], ['steps', /מדרגות|stairs/i], ['hall', /רחבת|רחבה|מסדרון|מבואה|כניסה|הול|פרוזדור|לובי|hall|corridor|entry|foyer/i], ['master', /הורים|master/i], ['bed', /חדר|שינה|ילדים|ממ|bed|room/i]];
   for (const [t, r] of T) if (r.test(n)) return t;
   return 'other';
