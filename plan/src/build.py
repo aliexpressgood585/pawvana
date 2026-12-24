@@ -64,7 +64,7 @@ import cairosvg;cairosvg.svg2png(url=O+'icon.svg',write_to=O+'icon.png',output_w
 for f in ['pdf.min.js','pdf.worker.min.js']:
     if not os.path.exists(O+f): shutil.copy(OUT+f,O+f)
 if not os.path.exists(O+'p'): shutil.copytree(OUT+'p',O+'p')
-for f in ('catalog.jpg','pt.wasm','font400.ttf','font700.ttf'): shutil.copy(R+A+'/'+f,O+f)
+for f in ('catalog.jpg','chairs.jpg','pt.wasm','font400.ttf','font700.ttf'): shutil.copy(R+A+'/'+f,O+f)
 os.makedirs(O+'draco',exist_ok=True)
 for f in ['draco_decoder.wasm','draco_wasm_wrapper.js','draco_decoder.js']: shutil.copy(L+'node_modules/three/examples/jsm/libs/draco/gltf/'+f,O+'draco/'+f)
 if not os.path.exists(O+'dwg'): shutil.copytree(OUT+'dwg',O+'dwg')
