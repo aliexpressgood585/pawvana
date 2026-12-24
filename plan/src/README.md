@@ -19,6 +19,9 @@ On `localhost` the page exposes `window.__t` for browser tests.
 - `reader.js`, `normal.js`, `recognise.js`, `pdfread.js`, `dxfread.js` drawing to plan. `plus.js` units, DWG, scan tracing.
 - `split.js` a CAD file with a whole project: finds the separate drawings, tells plans from sections and elevations, names them, reads the storey height from the level marks.
 - `free.js` walls at any angle and on arcs, for files with named layers. Used when more than 5% of the wall lines are not square to the building (`slant` in `reader.js`); the grid engine in `reader.js` does the rest. Arcs become short straight walls.
+- `ceil.js` ceiling heights: `plan.h` for all, `plan.tops` for single rooms, `plan.shafts` for domes and high halls (format at the top of the file). Gives the height of every cell to the scene and to the light.
+- `dome.js` builds the high part of a hall: wall above the gallery, bands of windows, stepped soffits, dome, roof light, parapet. It sits in `stage.high` and is hidden in the view from above.
+- `heights.js` reads heights from the sections of the same CAD file: storey height, window sill and head, rooms named in the section, and a round hall (gallery opening from the plan above, soffits and dome from the cut). Works only when the plan has a level mark and the section has at least five.
 - `core.js` plan geometry and `sampleClean` (every stored or received plan passes through it).
 - `scene.js` 3D engine, light, reflections, tour, film. `bake.js` light worker. `texgen.js`, `textures.js`, `finishes.js` materials.
 - `pieces.js`, `furniture.js`, `shapes.js`, `deco.js`, `catalog.js` furniture library.
@@ -39,11 +42,13 @@ On `localhost` the page exposes `window.__t` for browser tests.
 Automatic reading of PDF, DWG, DXF and scans; unit detection and size check; finishes per room; studio branding; client link;
 booklet, short films, walk film, stills, GLB export; furniture from a photo, from the catalogue and from GLB;
 chair from a photo picks a rounded or a straight back by itself (`rounded` in `photo.js`), and can be switched in its panel;
-full render up to 4K; joinery plan with PDF, DXF, STEP and XLSX; door designer.
+ceiling height per room, domes, and halls read from sections; full render up to 4K; joinery plan with PDF, DXF, STEP and XLSX; door designer.
 
 ## Known gaps
 
 STEP was checked with OpenCascade (valid solids, no collisions), not in SolidWorks itself. STEP carries solids, not an editable feature history.
 Pieces built from the lines of a drawing (`raw`), photo boxes and GLB models have no joinery plan.
-One floor per file. Projects live only in the browser. GLB furniture does not travel in the client link.
+One floor per project: a void over the floor below is shown with a floor. Floor steps and stairs are not built. Beyond the round wall of a hall the gallery is closed by a wall.
+Halls are read from sections only when they are round; anything else gets a height by hand.
+Projects live only in the browser. GLB furniture does not travel in the client link.
 Not tested on a real iPhone, nor with a real floor plan in DWG. LibreDWG (`../dwg`) is GPL-3.0: check before selling.
