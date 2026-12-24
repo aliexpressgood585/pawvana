@@ -1,0 +1,16 @@
+# Backlog
+
+## Next
+1. Working in centimetres in every field, with a switch.
+2. A 1:50 / 1:100 plan sheet with dimension lines (`sheets.js` already writes PDF and DXF).
+3. Missing catalogue pieces: bench, fridge, washer and dryer, oven, air conditioner, crib, ceiling lamp, two-sink kitchen.
+4. Paint codes for walls, and materials of the office's own beyond flooring.
+5. Noisy scans lose walls (`plus.js`); slanted walls in PDF files (`reader.js`).
+6. Cabinet, lamp and plant from a photo come out flat (`photo.js`).
+7. Undo history survives switching projects.
+8. The client's choices can be sent back to the office.
+
+## Before selling
+- LibreDWG (`../dwg`) is GPL-3.0: legal check, or replace it.
+- Try on real client plans, on a real iPhone and Android phone, and open the quantities file in Excel.
+- Accounts and payment were left out on purpose, for later.

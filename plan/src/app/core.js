@@ -24,7 +24,7 @@ export function sampleClean(p) {
   return {
     name: String(p.name || 'פרויקט'), h: clamp(num(p.h, 2.7), 2, 6), north: num(p.north, 0), walls,
     ops: (p.ops || []).filter(o => ids.has(o.w)).map(o => ({ id: String(o.id || uid()), w: o.w, p: num(o.p, 0), len: clamp(num(o.len, .9), .3, 12), type: ['door', 'window', 'slide', 'open', 'gdoor'].includes(o.type) ? o.type : 'door', sill: num(o.sill, 0), head: num(o.head, 2.1), flip: !!o.flip, side: !!o.side, j: cleanJ(o.j) })), jn: cleanJ(p.jn),
-    boxes: (p.boxes || []).map(b => ({ x: nn(b.x), y: nn(b.y), w: nn(b.w), d: nn(b.d), lo: nn(b.lo), hi: nn(b.hi), r: b.r ? 1 : undefined })), items: Array.isArray(p.items) ? p.items.slice(0, 400).map(i => ({ k: String(i.k), x: nn(i.x), y: nn(i.y), r: nn(i.r), a: (i.a || []).slice(0, 4).map(v => typeof v === 'boolean' ? v : nn(v)), p: i.k === 'raw' ? (i.p || []).slice(0, 200).map(part) : undefined, c: Array.isArray(i.c) ? i.c.slice(0, 4).map(nn) : undefined, flat: !!i.flat, m: cleanTint(i.m), ph: /^ph[a-z0-9]{1,12}$/.test(i.ph) ? i.ph : undefined, g: /^m[a-z0-9]{1,16}$/.test(i.g) ? i.g : undefined, e: Number.isFinite(i.e) ? clamp(i.e, 0, 6) : undefined, n: i.n ? String(i.n).slice(0, 40) : undefined, j: cleanJ(i.j) })) : null, style: String(p.style || ''), env: String(p.env || ''), face: num(p.face, 0), fin: cleanFin(p.fin), custom: cleanCustom(p.custom), photos: cleanPhotos(p.photos, p.items), deco: typeof p.deco === 'boolean' ? p.deco : undefined, level: num(p.level, 0), tops: cleanTops(p.tops), shafts: cleanShafts(p.shafts), start: Array.isArray(p.start) ? p.start.slice(0, 3).map(nn) : null,
+    boxes: (p.boxes || []).map(b => ({ x: nn(b.x), y: nn(b.y), w: nn(b.w), d: nn(b.d), lo: nn(b.lo), hi: nn(b.hi), r: b.r ? 1 : undefined })), items: Array.isArray(p.items) ? p.items.slice(0, 400).map(i => ({ k: String(i.k), x: nn(i.x), y: nn(i.y), r: nn(i.r), a: (i.a || []).slice(0, 4).map((v, n) => i.k === 'seat' && n === 3 ? (v > 0 ? clamp(Math.ceil(+v), 1, 7) : 0) : typeof v === 'boolean' ? v : nn(v)), p: i.k === 'raw' ? (i.p || []).slice(0, 200).map(part) : undefined, c: Array.isArray(i.c) ? i.c.slice(0, 4).map(nn) : undefined, flat: !!i.flat, m: cleanTint(i.m), ph: /^ph[a-z0-9]{1,12}$/.test(i.ph) ? i.ph : undefined, g: /^m[a-z0-9]{1,16}$/.test(i.g) ? i.g : undefined, e: Number.isFinite(i.e) ? clamp(i.e, 0, 6) : undefined, n: i.n ? String(i.n).slice(0, 40) : undefined, f: /^[a-z]{2,8}$/.test(i.f) ? i.f : undefined, j: cleanJ(i.j) })) : null, style: String(p.style || ''), env: String(p.env || ''), face: num(p.face, 0), fin: cleanFin(p.fin), custom: cleanCustom(p.custom), photos: cleanPhotos(p.photos, p.items), deco: typeof p.deco === 'boolean' ? p.deco : undefined, level: num(p.level, 0), hour: p.hour >= 6 && p.hour <= 20 ? +p.hour : undefined, tops: cleanTops(p.tops), shafts: cleanShafts(p.shafts), start: Array.isArray(p.start) ? p.start.slice(0, 3).map(nn) : null,
     labels: (p.labels || []).map(l => ({ id: String(l.id || uid()), x: num(l.x, 0), y: num(l.y, 0), name: String(l.name || '').slice(0, 40) }))
   };
 }
@@ -47,8 +47,8 @@ export function samplePlan() {
 
 export function roomType(n) {
   const T = [['bath', /רחצ|אמבט|שירות|מקלח|bath|toilet|wc|shower/i], ['kitchen', /מטבח|kitchen/i], ['dining', /אוכל|dining/i], ['balcony', /מרפסת|גינה|פטיו|balcon|terrace|patio/i],
-    ['living', /סלון|מגורים|אורחים|living|lounge|salon|פינת ישיבה|לאונג|המתנה|קבלה|reception/i], ['office', /עבודה|משרד|מנהל|הנהלה|מזכיר|אדמיניסט|ישיבות|office|study/i], ['store', /מחסן|ארונות|כביסה|שירותים|laundry|storage|closet/i],
-    ['big', /היכל|תפילה|מדרש|אולם|אודיטור|עזרת|ספרי|סיפרי|חלל כפול|auditor|sanctuary|gallery|library/i], ['lift', /מעלית|elevator|\blift/i], ['steps', /מדרגות|stairs/i], ['hall', /רחבת|רחבה|מסדרון|מבואה|כניסה|פרוזדור|לובי|hall|corridor|entry|foyer/i], ['master', /הורים|master/i], ['bed', /חדר|שינה|ילדים|ממ|bed|room/i]];
+    ['living', /סלון|סטודיו|great room|family|טרקלין|מגורים|אורחים|living|lounge|salon|פינת ישיבה|לאונג|המתנה|קבלה|reception/i], ['office', /עבודה|משרד|מנהל|הנהלה|מזכיר|אדמיניסט|ישיבות|office|study/i], ['store', /מחסן|מזווה|מזוה|pantry|ארונות|כביסה|שירותים|laundry|storage|closet/i],
+    ['big', /חנות|אולם תצוגה|shop|store\b|היכל|תפילה|מדרש|אולם|אודיטור|עזרת|ספרי|סיפרי|חלל כפול|auditor|sanctuary|gallery|library/i], ['lift', /מעלית|elevator|\blift/i], ['steps', /מדרגות|stairs/i], ['hall', /רחבת|רחבה|מסדרון|מבואה|כניסה|הול|פרוזדור|לובי|hall|corridor|entry|foyer/i], ['master', /הורים|master/i], ['bed', /חדר|שינה|ילדים|ממ|bed|room/i]];
   for (const [t, r] of T) if (r.test(n)) return t;
   return 'other';
 }
@@ -156,12 +156,13 @@ export function findPath(R, clear, from, to, rad = .24) { // A* keeping away fro
   const D = [[1, 1], [-1, 1], [nx, 1], [-nx, 1], [nx + 1, 1.414], [nx - 1, 1.414], [-nx + 1, 1.414], [-nx - 1, 1.414]];
   const seen = new Uint8Array(N);
   while (heap.length) { const k = pop()[1]; if (seen[k]) continue; seen[k] = 1; if (k === g) break;
-    for (const [o, w] of D) { const j = k + o; if (j < 0 || j >= N || clear[j] <= rad || seen[j]) continue; const v = G[k] + w * c * (1 + .5 * Math.max(0, .6 - clear[j]) / .4);
+    for (const [o, w] of D) { const j = k + o; if (j < 0 || j >= N || clear[j] <= rad || seen[j]) continue; const v = G[k] + w * c * (1 + 1.6 * Math.max(0, .75 - clear[j]) / .5);
       if (v < G[j]) { G[j] = v; P[j] = k; push([v + Math.hypot(j % nx - gx, ((j / nx) | 0) - gy) * c, j]); } } }
   if (!seen[g]) return null;
   let path = []; for (let k = g; k >= 0; k = P[k]) path.push(R.pos(k)); path.reverse();
   path = path.filter((_, i) => i % 4 === 0 || i === path.length - 1);
-  for (let n = 0; n < 6; n++) path = path.map((p, i) => !i || i === path.length - 1 ? p : [(path[i - 1][0] + 2 * p[0] + path[i + 1][0]) / 4, (path[i - 1][1] + 2 * p[1] + path[i + 1][1]) / 4]);
+  // round the corners, but never closer to a wall than allowed
+  for (let n = 0; n < 14; n++) path = path.map((p, i) => { if (!i || i === path.length - 1) return p; const q = [(path[i - 1][0] + 2 * p[0] + path[i + 1][0]) / 4, (path[i - 1][1] + 2 * p[1] + path[i + 1][1]) / 4], k = R.at(...q), k0 = R.at(...p); return k >= 0 && (clear[k] > rad + .02 || k0 < 0 || clear[k] >= clear[k0]) ? q : p; });
   return path;
 }
 
