@@ -56,6 +56,11 @@ what a client picks stays on the client's phone (`X.keep` in `app.js`). See `TAS
 `pace` lowers the resolution only while moving, by real frame time, and brings it back at rest. Room reflections (`envStep`) are made ahead, one cube side per frame; building them in one go used to freeze the picture in the doorway.
 Test on the sample flat: 115 of 120 oblique entries through doors succeed (72 before), 13 of 13 walls are passed (4 before), the tour keeps 20 cm from walls (5 before). Measured on a machine without a graphics card, not on the customer's computer.
 
+## Joinery booklet, opening pages
+
+`folio.js` puts four pages in front of every piece: in the room, planning (closed, inside, from above, in centimetres), three enlarged details with a 3D view, materials. Drawings come from the joinery model; pictures from `st.still`, doors closed for the photo (`shut` in `shop.js`). The look is ours, with the office's own name and logo; do not copy another studio's sheets.
+Arched fronts, niches and fluted (CNC) fronts are not a piece in the catalogue yet, so such a cabinet cannot be drawn.
+
 ## Known gaps
 
 STEP was checked with OpenCascade (valid solids, no collisions), not in SolidWorks itself. STEP carries solids, not an editable feature history.
