@@ -44,6 +44,12 @@ booklet, short films, walk film, stills, GLB export; furniture from a photo, fro
 eight chair shapes (`CHAIRS` in `pieces.js`, the fourth argument of `seat`) and five armchairs: recognised from the outline in a photo (`chairfind.js`, or after a touch on the chair in a busy photo) and switched from pictures in the panel. An unclear photo adds nothing until a shape is chosen. A new shape needs a picture in `chairs.jpg` and outlines in `chairviews.js`;
 ceiling height per room, domes, and halls read from sections; full render up to 4K; joinery plan with PDF, DXF, STEP and XLSX; door designer.
 
+## Walking
+
+`stride` in `scene.js` moves by free distance: walls push aside, a door frame leads into the opening. Holding forward against a wall (keys, pad, wheel) calls `goRound`, which walks through the door to the other side and faces the same way again.
+`pace` lowers the resolution only while moving, by real frame time, and brings it back at rest. Room reflections (`envStep`) are made ahead, one cube side per frame; building them in one go used to freeze the picture in the doorway.
+Test on the sample flat: 115 of 120 oblique entries through doors succeed (72 before), 13 of 13 walls are passed (4 before), the tour keeps 20 cm from walls (5 before). Measured on a machine without a graphics card, not on the customer's computer.
+
 ## Known gaps
 
 STEP was checked with OpenCascade (valid solids, no collisions), not in SolidWorks itself. STEP carries solids, not an editable feature history.

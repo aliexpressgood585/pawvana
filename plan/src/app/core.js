@@ -156,12 +156,13 @@ export function findPath(R, clear, from, to, rad = .24) { // A* keeping away fro
   const D = [[1, 1], [-1, 1], [nx, 1], [-nx, 1], [nx + 1, 1.414], [nx - 1, 1.414], [-nx + 1, 1.414], [-nx - 1, 1.414]];
   const seen = new Uint8Array(N);
   while (heap.length) { const k = pop()[1]; if (seen[k]) continue; seen[k] = 1; if (k === g) break;
-    for (const [o, w] of D) { const j = k + o; if (j < 0 || j >= N || clear[j] <= rad || seen[j]) continue; const v = G[k] + w * c * (1 + .5 * Math.max(0, .6 - clear[j]) / .4);
+    for (const [o, w] of D) { const j = k + o; if (j < 0 || j >= N || clear[j] <= rad || seen[j]) continue; const v = G[k] + w * c * (1 + 1.6 * Math.max(0, .75 - clear[j]) / .5);
       if (v < G[j]) { G[j] = v; P[j] = k; push([v + Math.hypot(j % nx - gx, ((j / nx) | 0) - gy) * c, j]); } } }
   if (!seen[g]) return null;
   let path = []; for (let k = g; k >= 0; k = P[k]) path.push(R.pos(k)); path.reverse();
   path = path.filter((_, i) => i % 4 === 0 || i === path.length - 1);
-  for (let n = 0; n < 6; n++) path = path.map((p, i) => !i || i === path.length - 1 ? p : [(path[i - 1][0] + 2 * p[0] + path[i + 1][0]) / 4, (path[i - 1][1] + 2 * p[1] + path[i + 1][1]) / 4]);
+  // round the corners, but never closer to a wall than allowed
+  for (let n = 0; n < 14; n++) path = path.map((p, i) => { if (!i || i === path.length - 1) return p; const q = [(path[i - 1][0] + 2 * p[0] + path[i + 1][0]) / 4, (path[i - 1][1] + 2 * p[1] + path[i + 1][1]) / 4], k = R.at(...q), k0 = R.at(...p); return k >= 0 && (clear[k] > rad + .02 || k0 < 0 || clear[k] >= clear[k0]) ? q : p; });
   return path;
 }
 
