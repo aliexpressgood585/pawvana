@@ -44,6 +44,10 @@ booklet, short films, walk film, stills, GLB export; furniture from a photo, fro
 chair from a photo picks a rounded or a straight back by itself (`rounded` in `photo.js`), and can be switched in its panel;
 ceiling height per room, domes, and halls read from sections; full render up to 4K; joinery plan with PDF, DXF, STEP and XLSX; door designer.
 
+Furniture shapes (`SHAPES` in `pieces.js`, item field `f`); filling empty rooms (`fill` in `furn.js`); quantities to XLSX (`quant.js`);
+walls keep joined when dragged (`mover` in `editor.js`), undo and redo; automatic light in rooms without windows (`darkRooms` in `scene.js`);
+what a client picks stays on the client's phone (`X.keep` in `app.js`). See `TASKS.md` and `BACKLOG.md`.
+
 ## Known gaps
 
 STEP was checked with OpenCascade (valid solids, no collisions), not in SolidWorks itself. STEP carries solids, not an editable feature history.
