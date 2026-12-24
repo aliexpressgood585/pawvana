@@ -44,6 +44,10 @@ booklet, short films, walk film, stills, GLB export; furniture from a photo, fro
 eight chair shapes (`CHAIRS` in `pieces.js`, the fourth argument of `seat`) and five armchairs: recognised from the outline in a photo (`chairfind.js`, or after a touch on the chair in a busy photo) and switched from pictures in the panel. An unclear photo adds nothing until a shape is chosen. A new shape needs a picture in `chairs.jpg` and outlines in `chairviews.js`;
 ceiling height per room, domes, and halls read from sections; full render up to 4K; joinery plan with PDF, DXF, STEP and XLSX; door designer.
 
+Furniture shapes (`SHAPES` in `pieces.js`, item field `f`); filling empty rooms (`fill` in `furn.js`); quantities to XLSX (`quant.js`);
+walls keep joined when dragged (`mover` in `editor.js`), undo and redo; automatic light in rooms without windows (`darkRooms` in `scene.js`);
+what a client picks stays on the client's phone (`X.keep` in `app.js`). See `TASKS.md` and `BACKLOG.md`.
+
 ## Walking
 
 `stride` in `scene.js` moves by free distance: walls push aside, a door frame leads into the opening. Holding forward against a wall (keys, pad, wheel) calls `goRound`, which walks through the door to the other side and faces the same way again.
