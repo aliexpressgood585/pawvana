@@ -41,12 +41,13 @@ On `localhost` the page exposes `window.__t` for browser tests.
 
 Automatic reading of PDF, DWG, DXF and scans; unit detection and size check; finishes per room; studio branding; client link;
 booklet, short films, walk film, stills, GLB export; furniture from a photo, from the catalogue and from GLB;
-chair from a photo picks a rounded or a straight back by itself (`rounded` in `photo.js`), and can be switched in its panel;
+eight chair shapes (`CHAIRS` in `pieces.js`, the fourth argument of `seat`) and five armchairs: recognised from the outline in a photo (`chairfind.js`, or after a touch on the chair in a busy photo) and switched from pictures in the panel. An unclear photo adds nothing until a shape is chosen. A new shape needs a picture in `chairs.jpg` and outlines in `chairviews.js`;
 ceiling height per room, domes, and halls read from sections; full render up to 4K; joinery plan with PDF, DXF, STEP and XLSX; door designer.
 
 ## Known gaps
 
 STEP was checked with OpenCascade (valid solids, no collisions), not in SolidWorks itself. STEP carries solids, not an editable feature history.
+Sofas, tables and beds from a photo still have one shape each. In 200 made-up views the chair shape was right in 180, left open in 14 and wrong in 6 (mostly sticks taken for a straight back); real photos tried: 2.
 Pieces built from the lines of a drawing (`raw`), photo boxes and GLB models have no joinery plan.
 One floor per project: a void over the floor below is shown with a floor. Floor steps and stairs are not built. Beyond the round wall of a hall the gallery is closed by a wall.
 Halls are read from sections only when they are round; anything else gets a height by hand.
