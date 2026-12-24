@@ -6,7 +6,8 @@
 3. Missing catalogue pieces: bench, fridge, washer and dryer, oven, air conditioner, crib, ceiling lamp, two-sink kitchen.
 4. Paint codes for walls, and materials of the office's own beyond flooring.
 5. Noisy scans lose walls (`plus.js`); slanted walls in PDF files (`reader.js`).
-6. Cabinet, lamp and plant from a photo come out flat (`photo.js`).
+6. Lamp and plant from a photo come out flat (`photo.js`). A cabinet can be divided into a real one (`divide.js`).
+   Try `findgrid.js` on real renders from the office.
 7. Undo history survives switching projects.
 8. The client's choices can be sent back to the office.
 

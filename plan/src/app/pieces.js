@@ -1,6 +1,7 @@
 // The furniture library. A piece is a list of parts: [shape, x, bottom, z, width, height, depth, material, options]
 // x runs along the wall, +z is the front, the origin is the centre of the footprint. Sizes in metres.
 // shapes: o rounded pad {n outline, flat seat, b bend radius}, u bent rail {b radius, a half angle}, b box, r eased box, q cushion {r radius, p swell, t tilt, y turn}, c cylinder {k foot ratio}, g leg {k, dx, dz}, v turned {f profile}, t bar along a path {pts, r, ry, n, e}, s moulded seat {pts, hw, c, t}, p outline, l leaf
+import { unitPiece } from './unit.js';
 const B = 'b', R = 'r', Q = 'q', C = 'c', G = 'g', V = 'v', TAU = Math.PI * 2;
 const R0 = 'r', r4 = v => Math.round(v * 1e4) / 1e4, clampN = (v, a, b) => Math.max(a, Math.min(b, v));
 const rnd = (i, k = 0) => { const v = Math.sin(i * 12.9898 + k * 78.233) * 43758.5453; return v - Math.floor(v); };
@@ -130,6 +131,7 @@ export const OWN = {
   prug: i => { const [w, d] = i.a; return { w, d, h: .02, flat: true, p: [[B, 0, .001, 0, w, .01, d, 'side'], ['top', 0, .0125, 0, w - .01, .001, d - .01, 'photo@' + i.ph]] }; },
   wmirror: i => { const [w, d, h] = i.a, e = i.e ?? .9; return { w, d, h, wall: true, flat: true, p: [[B, 0, e, 0, w, h, d * .6, 'metal'], ['pic', 0, e + .012, d * .3 + .002, w - .024, h - .024, 0, 'mirror']] }; },
   wart: i => { const [w, d, h] = i.a, e = i.e ?? 1.1; return { w, d, h, wall: true, flat: true, p: [[B, 0, e, 0, w, h, d, 'chairleg'], ['pic', 0, e + .02, d / 2 + .002, w - .04, h - .04, 0, 'art' + (Math.round(Math.abs(i.x * 7)) % 3)]] }; },
+  unit: i => unitPiece(i),
   model: i => { const [w, d, h] = i.a; return { w, d, h, model: i.g, p: [['x', 0, 0, 0, w, h, d, 'none']] }; }
 };
 // other shapes of the same piece: item.f names one, the first entry of each family is the plain piece

@@ -35,6 +35,8 @@ On `localhost` the page exposes `window.__t` for browser tests.
 - `joinery.js` how each cabinet, kitchen, bunk bed and door is built: boards, grooves, holes, fittings, checks, nesting. One model feeds
   everything below. Item settings live in `item.j`, door settings in `op.j`, project settings in `plan.jn` (all cleaned by `cleanJ`).
 - `brep.js` exact solids and the STEP writer. `sheets.js` drawing sheets to PDF (vector), DXF, screen, and XLSX. `book.js` the carpenter's pages.
+- `unit.js` a cabinet divided freely into columns and cells (item kind `unit`; format at the top of the file), its checks and its 3D piece. `divide.js` the window that divides it, on top of a straightened picture; `findgrid.js` guesses the division from the picture. The guess is a proposal: `j.img` marks the item, and every sheet then says the measures are preliminary.
+- `board.js` the presentation board (one A3 page, PDF or PNG): front, measures, section, box by box, joints, fittings, materials. Also the two sheets "boxes" and "joints" that go to the booklet and the DXF.
 - `shop.js` joinery window, `boom.js` exploded view, `doorfab.js` designed doors inside the walk.
 - `font400.ttf`, `font700.ttf` subset of IBM Plex Sans Hebrew (OFL), renamed as the licence asks.
 - `vault.js` projects and model files in IndexedDB.
@@ -62,6 +64,8 @@ Test on the sample flat: 115 of 120 oblique entries through doors succeed (72 be
 Arched fronts, niches and fluted (CNC) fronts are not a piece in the catalogue yet, so such a cabinet cannot be drawn.
 
 ## Known gaps
+
+`findgrid.js` was tried on seven variants of one drawn picture (uneven light, grain, noise, blur, corners 8 px off): the lines were right in all, the kind of cell wrong only at low contrast. Not tried on a real render or photo.
 
 STEP was checked with OpenCascade (valid solids, no collisions), not in SolidWorks itself. STEP carries solids, not an editable feature history.
 Sofas, tables and beds from a photo still have one shape each. In 200 made-up views the chair shape was right in 180, left open in 14 and wrong in 6 (mostly sticks taken for a straight back); real photos tried: 2.
