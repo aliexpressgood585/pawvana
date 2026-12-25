@@ -44,6 +44,10 @@ On `localhost` the page exposes `window.__t` for browser tests.
 - `unit.js` a cabinet divided freely into columns and cells (item kind `unit`; format at the top of the file), its checks and its 3D piece. `divide.js` the window that divides it, on top of a straightened picture; `findgrid.js` guesses the division from the picture. The guess is a proposal: `j.img` marks the item, and every sheet then says the measures are preliminary.
 - `board.js` the presentation board (one A3 page, PDF or PNG): front, measures, section, box by box, joints, fittings, materials. Also the two sheets "boxes" and "joints" that go to the booklet and the DXF.
 - `shop.js` joinery window, `boom.js` exploded view, `doorfab.js` designed doors inside the walk.
+- `lab.js` the window "checks and drawings". Every tool is one entry of `T`: `go()` fills the side panel and sets `ui.over`, `ui.heat`, `ui.tap`, `ui.grab` for the plan in the middle.
+  Its numbers come from modules without any page code, which also run in node: `geo.js` (pieces, doors, free ways), `audit.js`, `carry.js` (box search in x, y, angle from the street to the room),
+  `elec.js`, `sunny.js`, `noise.js`, `life.js`, `feast.js`, `planset.js` (sheets 1:50, `compare` of two states), `ifc.js` (IFC4). These are estimates and say so on screen. What they keep is `plan.lab`, cleaned by `labdata.js`.
+- `reply.js` the client's notes, choices and signature. They return in a link (`#r.`), and the office opens it in the browser that holds the project. `finger` in `labdata.js` tells if the plan changed after the approval.
 - `font400.ttf`, `font700.ttf` subset of IBM Plex Sans Hebrew (OFL), renamed as the licence asks.
 - `vault.js` projects and model files in IndexedDB.
 
