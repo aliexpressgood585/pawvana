@@ -17,5 +17,5 @@ export function findGrid(D, w, h, W, H) { // D: RGBA of the picture, w h in pixe
   for (const r of C) while (r.length > 1 && r[r.length - 1].h < 170 && calm(r[r.length - 1]) && !calm(r[r.length - 2])) r[r.length - 2].h += r.pop().h;
   // a closed front is even: few edges and little spread. An open cell shows depth and things in it, and an empty one has the shade of the other open cells
   const open = C.flat().filter(q => !calm(q)).map(q => q.m);
-  const type = (q, wide) => { if (calm(q) && !open.some(m => Math.abs(m - q.m) < 9)) return q.h >= 110 && wide > 250 && (q.h < 420 || q.h < 620 && wide > q.h * 1.4) ? 'w' : q.h >= 250 ? 'd' : 'o'; return q.h >= 900 ? 'r' : 'o'; };
+  const type = (q, wide) => { if (calm(q) && !open.some(m => Math.abs(m - q.m) < 9)) return q.h >= 110 && wide > 250 && (q.h < 420 || q.h < 620 && wide > q.h * 1.4) ? 'w' : q.h >= 250 ? 'd' : 'o'; return q.h >= 900 ? q.e > .2 && q.sp > 60 ? 'r' : 'd' : 'o'; };
   return { uc: X.slice(1).map((v, i) => Math.max(1, Math.round((v - X[i]) / sx))), ur: C.map((r, i) => r.map(q => q.h + type(q, (X[i + 1] - X[i]) / sx)).join(',')), pl }; }

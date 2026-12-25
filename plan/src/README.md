@@ -110,3 +110,8 @@ Many drawings are printed with their letters as strokes, so no size can be read.
 - `madewood.js`: boards, rails, cushions and fittings for the joinery window. Always marked as preliminary.
 - A cabinet goes on to `divide.js` after its corners were checked by hand. Shower, toilet, tub, washbasin and plants come from the library.
 Tried on 28 product photos and a few renders: outline covered 88 to 97% for sofas, 89 to 96% for beds, 55 to 85% for chairs and tables with thin legs. One picture never shows the back, so the piece is not a copy; for that a GLB from the maker is needed. The number of panels in `clad` is a guess.
+
+## A cabinet from a photograph
+`segment.js` `whole()` widens a touch to the whole piece of joinery. `front.js` reads its straightened front with the same segmenter: compartments, columns, shelves, arches, a bar between two doors, lit niches, a fireplace, fixed panels; missing compartments are looked for by rhythm and symmetry. `findgrid.js` stays as the fallback.
+`unit.js` cells carry more now, as text in `ur`: height, kind (`n` niche, `f` fireplace, `p` fixed panel added), `A` arch, `m` middle bar, `i` frame l.r.b.t and `/` shelves, in thousandths of the cell. `j.sk` puts the straightened photograph on every surface that faces the front (`face` in `skin.js`), `j.fn` is the finish. Things on shelves (books, a menorah) are part of the picture on a plane inside the cell, not bodies.
+`joinery.js` cuts the arched frame, glass, shelves, light profiles. A fireplace always carries a safety remark.
