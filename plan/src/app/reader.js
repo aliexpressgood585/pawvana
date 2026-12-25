@@ -1,4 +1,5 @@
 // From drawing lines to a building. Input: paths and texts (pdfread or dxfread). Output: plan in metres + a report.
+import { find, cleanStairs } from './stairs.js';
 import { uid, clamp, wallsFromLines, raster, roomType, sampleClean } from './core.js';
 import { furniture } from './recognise.js';
 import { hebrew, mirrored, undash, hatched, loosen } from './normal.js';
@@ -217,6 +218,7 @@ function finish({ D, P, T, A, sc, rep, o, walls, ops, boxes, W, cov, pend, D2 })
   const ctx = { P, A, T, Q, plan: clean, cov, cat, segsOf, pend, boxes, W, flipText: flip, D2, free: o.free }; const F = furniture(ctx); clean.items = F.count ? F.items : null; clean.labels.push(...F.labels.map(l => ({ id: uid(), ...l }))); rep.furn = F.count; rep.unk = F.unknown;
   // rooms whose own ceiling height is written inside them
   if (ce.length > 1) { const B = new Map(), tops = []; for (const q of Hs) { if (q.kw !== 'ceil') continue; const k = Q.at(q.x, q.y), r = k < 0 ? 0 : Q.reg[k]; if (r > 1) (B.get(r) || B.set(r, []).get(r)).push(q); } for (const L of B.values()) if (Math.max(...L.map(q => q.h)) - Math.min(...L.map(q => q.h)) < .03 && Math.abs(L[0].h - h) > .03) tops.push({ x: L[0].x, y: L[0].y, h: L[0].h }); if (tops.length) { clean.tops = tops; rep.tops = tops.length; } }
+  { const L = find(P, cat, segsOf).filter(s => { const k = Q.at(s.x, s.y); return k >= 0 && Q.reg[k] > 1; }); if (L.length) { clean.stairs = cleanStairs(L.map((s, i) => ({ ...s, id: 's' + i, up: 1 }))); rep.stairs = L.length; } }
   rep.miss = { doors: pend.map(a => [a.c[0], a.c[1], +a.r.toFixed(2)]), names: TL.filter(l => !(k => k >= 0 && Q.reg[k] > 1)(Q.at(l.x, l.y))).map(l => [l.x, l.y, l.name]) };
   if (pend.length) rep.notes.push('doors:' + pend.length); rep.walls = clean.walls.length; rep.cols = boxes.filter(b => b.w > .15 && b.d > .15).length; rep.ops = clean.ops.filter(q => q.type !== 'open').length;
   // entrance: a door that leads outside

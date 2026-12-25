@@ -16,7 +16,12 @@ On `localhost` the page exposes `window.__t` for browser tests.
 ## Modules
 
 - `app.js` page wiring, opening files, saving. `index.html` markup and styles.
-- `reader.js`, `normal.js`, `recognise.js`, `pdfread.js`, `dxfread.js` drawing to plan. `plus.js` units, DWG, scan tracing.
+- `reader.js`, `normal.js`, `recognise.js`, `pdfread.js`, `dxfread.js` drawing to plan. `plus.js` units, DWG.
+- `scan.js` a photo or scan of a plan to vectors: evens out the light, straightens skew and perspective, finds walls that are filled or drawn as two lines, doors by their arc, windows by their panes. The older `traceScan` in `plus.js` is the fallback.
+- `check.js` places the reader is not sure of (`plan.marks`): shown on the plan one by one, each with its repair. `guide.js` the short guide of the first visit.
+- `floors.js` several floors in one project: `S.F` holds the plans from the lowest up, `S.plan` is the one on screen; saved as the lowest plan with `up: [...]`. `stairs.js` stairs: geometry, drawing, and finding them in a file. `scene.js` cuts the ceiling above a flight and the floor where one arrives.
+- `gpu.js` the path tracer of `render/pt.c` as one WebGL2 shader, sample for sample the same. Used when a test tile gives the same light as the reference and is faster than the processor; any fault falls back to the workers. `localStorage['plan3d-gpu']='off'` turns it off, `window.__gpu='force'` forces it.
+- `test/` made-up Israeli flats with known truth in 41 styles of DXF, PDF and scans: `make.py N`, `go.sh` builds the reader and scores it. Paths in it point to a sibling `app/` folder.
 - `split.js` a CAD file with a whole project: finds the separate drawings, tells plans from sections and elevations, names them, reads the storey height from the level marks.
 - `free.js` walls at any angle and on arcs, for files with named layers. Used when more than 5% of the wall lines are not square to the building (`slant` in `reader.js`); the grid engine in `reader.js` does the rest. Arcs become short straight walls.
 - `lux.js` a room dressed for a photograph (`stage.lux`): clad wall, lowered ceiling edge with hidden light, sheers and drapes, rugs, lamp, plants. Only the render window turns it on; the plan is never changed and closing the window restores the tour. `stage.mood` sets the light (soft day, golden hour, evening), `stage.heroes()` finds camera positions. The `signature` style in `finishes.js` is used unless a style or finishes were chosen.
@@ -70,7 +75,8 @@ Arched fronts, niches and fluted (CNC) fronts are not a piece in the catalogue y
 STEP was checked with OpenCascade (valid solids, no collisions), not in SolidWorks itself. STEP carries solids, not an editable feature history.
 Sofas, tables and beds from a photo still have one shape each. In 200 made-up views the chair shape was right in 180, left open in 14 and wrong in 6 (mostly sticks taken for a straight back); real photos tried: 2.
 Pieces built from the lines of a drawing (`raw`), photo boxes and GLB models have no joinery plan.
-One floor per project: a void over the floor below is shown with a floor. Floor steps and stairs are not built. Beyond the round wall of a hall the gallery is closed by a wall.
+A void over the floor below is shown with a floor. The direction of stairs is not read from the drawing. Video, booklet, quantities and automatic tour cover the floor on screen, not the whole house. Floor steps are not built.
+`gpu.js` was compared with the reference on a software renderer only (same picture, mean difference 0.1 of 255). Its speed on a real graphics card was not measured. Beyond the round wall of a hall the gallery is closed by a wall.
 Halls are read from sections only when they are round; anything else gets a height by hand.
 Projects live only in the browser. GLB furniture does not travel in the client link.
 Not tested on a real iPhone, nor with a real floor plan in DWG. LibreDWG (`../dwg`) is GPL-3.0: check before selling.

@@ -9,6 +9,7 @@ export function given(plan) { // furniture placed exactly as drawn
 export function furnish(plan, Q) {
   const { c, N, zone } = Q, busy = Uint8Array.from(Q.solid), out = [];
   const rect = (x, z, ux, uz, w, d, fn) => { const sx = Math.max(2, Math.ceil(w / c) + 1), sz = Math.max(2, Math.ceil(d / c) + 1); for (let j = 0; j < sz; j++) for (let i = 0; i < sx; i++) { const a = -w / 2 + w * i / (sx - 1), b = -d / 2 + d * j / (sz - 1), k = Q.at(x + ux * a - uz * b, z + uz * a + ux * b); if (fn(k) === false) return false; } return true; };
+  for (const s of plan.stairs || []) { const a = s.r * Math.PI / 180; rect(s.x, s.y, Math.cos(a), Math.sin(a), s.l + 1.5, s.w + .1, k => { if (k >= 0) busy[k] = 1; }); }
   const wins = [], winSp = new Uint8Array(N);
   for (const w of plan.walls) { const i = wallInfo(w); for (const q of wallOps(plan, w)) { const m = (q.a + q.b) / 2, x = w.x1 + i.ux * m, z = w.y1 + i.uy * m, l = q.b - q.a; if (q.lo < .3) { const r = q.o.type === 'door' ? .95 : .8; rect(x, z, i.ux, i.uy, l + .1, w.t + 2 * r, k => { if (k >= 0) busy[k] = Math.max(busy[k], 2); }); } else rect(x, z, i.ux, i.uy, l, w.t + .7, k => { if (k >= 0) winSp[k] = 1; }); } }
   const free = (Z, P, x, z, ux, uz, win) => rect(x, z, ux, uz, P.w - .02, P.d - .02, k => k >= 0 && Z.has(zone[k]) && !busy[k] && !(win && winSp[k]) ? true : false);
