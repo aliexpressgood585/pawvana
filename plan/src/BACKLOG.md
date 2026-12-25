@@ -5,7 +5,7 @@ Done and tested in a browser:
 - [x] Window "checks and drawings" (`lab.js`): fault hunter with repair, will it get in, morning at home, Shabbat, sun, noise and smell, electricity, drawing set (PDF, DXF, IFC), price of regret, taste for two, wall photos.
 - [x] Client notes, choices and signature, back to the office in a link (`reply.js`).
 Open, in this order:
-- [ ] Centimetres in every field, with a switch.
+- [x] Centimetres in every field, with a switch (`units.js`).
 - [ ] Office habits learned from saved projects.
 - [ ] Sun by city and date in the tour. Plumbing sheet.
 - [ ] Missing catalogue pieces. Paint codes.
