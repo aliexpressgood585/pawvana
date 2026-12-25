@@ -85,3 +85,6 @@ Not tested on a real iPhone, nor with a real floor plan in DWG. LibreDWG (`../dw
 ## More than one way to read a drawing
 `reader.js` `read()` first reads the usual way and grades the result (`variants.js` `grade`): room names in rooms of their own, doors that found a wall, drawn wall lines explained, area closed, windows between two rooms (a bad sign). Under .93 other ways are tried and the best grade wins: `rooms` (outlines of rooms), `lines` (faces only, no hatches), `edge` (an outline layer as walls), `thick` (single-line walls made solid), `mixed` (double outside, single inside), `snap` (lines that lean a degree). `report.grade` under .8 shows a warning. Layer names are known in Hebrew, English, Spanish, Portuguese, French, German, Turkish and Russian.
 Checked on about 100 real files from public GitHub repositories; they are not kept here, since most have no licence for it.
+
+## Looks for a full render
+`finishes.js` `LOOKS` and the hidden styles `look_*`: colours, textiles, painted joinery, wallpaper. `arch: 'classic'` gives `lux.js` `niches()` (an arched field, lit niches with shelves) and frames of moulding on the plain walls; `slats` keeps the wooden ribs. The plan itself is not changed. Bathrooms get stone, a lit mirror and a lit shelf. `trace.js` `develop()` has `deep` (local contrast) and `sat`; the air `studio` is the default.
