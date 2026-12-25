@@ -84,12 +84,12 @@ export function wallOps(plan, w) {
 }
 
 // ---- raster: rooms, floors, walking
-export function raster(plan) {
+export function raster(plan, fine) {
   let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
   for (const w of plan.walls) { x0 = Math.min(x0, w.x1, w.x2); x1 = Math.max(x1, w.x1, w.x2); y0 = Math.min(y0, w.y1, w.y2); y1 = Math.max(y1, w.y1, w.y2); }
   if (!plan.walls.length) { x0 = y0 = 0; x1 = y1 = 4; }
   x0 -= 1; y0 -= 1; x1 += 1; y1 += 1;
-  const c = Math.max(x1 - x0, y1 - y0) > 45 ? .1 : .05, nx = Math.ceil((x1 - x0) / c), ny = Math.ceil((y1 - y0) / c), N = nx * ny;
+  const c = fine || (Math.max(x1 - x0, y1 - y0) > 45 ? .1 : .05), nx = Math.ceil((x1 - x0) / c), ny = Math.ceil((y1 - y0) / c), N = nx * ny;
   const solid = new Uint8Array(N), block = new Uint8Array(N), ext = wallExt(plan);
   const paint = (arr, w, a, b, val, extra = 0) => {
     const i = wallInfo(w), ht = Math.max(w.t / 2, c * .8) + extra;

@@ -34,6 +34,7 @@ On `localhost` the page exposes `window.__t` for browser tests.
 - `pieces.js`, `furniture.js`, `shapes.js`, `deco.js`, `catalog.js` furniture library.
 - `furn.js` furniture panel: catalogue, from a photo (`photo.js`), manufacturer GLB (`model.js`), moving and colouring.
 - `studio.js` finishes panel, studio details, client link (`link.js`), PDF booklet. `media.js` video, zip, PDF writer.
+- On a phone `trace.js` takes only what the camera can see (`inSight`), smaller pictures, no graphics card, workers one by one; a fault, a silent worker or a page closed in the middle leads to a second try in `lite` mode.
 - `trace.js` full render: collects the scene as triangles, runs `rt.js` workers around `pt.wasm`, exposure, white balance, tone curve.
   `rendui.js` its window. The path tracer itself is `../render/pt.c`; `render/mk.sh` rebuilds `pt.wasm` (copy it to `app/`).
   Quality `high` takes light that is seen only indirectly from the baked light map; `max` does so only from the second bounce on.
