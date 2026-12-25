@@ -88,3 +88,6 @@ Checked on about 100 real files from public GitHub repositories; they are not ke
 
 ## Looks for a full render
 `finishes.js` `LOOKS` and the hidden styles `look_*`: colours, textiles, painted joinery, wallpaper. `arch: 'classic'` gives `lux.js` `niches()` (an arched field, lit niches with shelves) and frames of moulding on the plain walls; `slats` keeps the wooden ribs. The plan itself is not changed. Bathrooms get stone, a lit mirror and a lit shelf. `trace.js` `develop()` has `deep` (local contrast) and `sat`; the air `studio` is the default.
+
+## PDF files whose text is only lines
+Many drawings are printed with their letters as strokes, so no size can be read. `reader.js` `paperScale()` then takes the standard sheet scale (1:50, 1:100...) nearest to the one the doors suggest, and calls it certain only when the openings come out round. Dashed door swings are joined (`dashArcs`), pattern dots are dropped (`undot`). Measured on 62 real drawings turned into such a PDF and compared with the same file read as DXF: 48 come out the same.
