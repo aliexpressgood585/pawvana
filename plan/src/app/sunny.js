@@ -1,6 +1,12 @@
 // Direct sun on the floor, hour by hour, from the real direction of the plan. Neighbouring buildings are not known.
 import { raster, wallInfo, wallOps } from './core.js';
 const R = Math.PI / 180, LAT = 31.8;
+export const CITY = { jeru: ['ירושלים', 31.78, 35.22], tlv: ['תל אביב', 32.07, 34.78], haifa: ['חיפה', 32.8, 34.99], beer: ['באר שבע', 31.25, 34.79], bnei: ['בני ברק', 32.08, 34.83], beit: ['בית שמש', 31.75, 34.99], ash: ['אשדוד', 31.8, 34.65], net: ['נתניה', 32.33, 34.86], nof: ['נוף הגליל', 32.7, 35.3], tzfat: ['צפת', 32.96, 35.5], tve: ['טבריה', 32.79, 35.53], eilat: ['אילת', 29.56, 34.95] };
+const last = (y, m, d) => { const t = new Date(Date.UTC(y, m + 1, 0)); while (t.getUTCDay() !== d) t.setUTCDate(t.getUTCDate() - 1); return t; };
+// a real day in a real city: tilt of the sun, and minutes between the clock on the wall and the sun
+export function day(city, iso) { const [, la, lo] = CITY[city] || CITY.jeru, D = new Date((iso || new Date().toISOString().slice(0, 10)) + 'T12:00:00Z'), y = D.getUTCFullYear(), n = Math.floor((D - Date.UTC(y, 0, 1)) / 864e5) + 1, B = 2 * Math.PI * (n - 81) / 364, eq = 9.87 * Math.sin(2 * B) - 7.53 * Math.cos(B) - 1.5 * Math.sin(B), g = 2 * Math.PI / 365 * (n - 1 + .5), decl = (.006918 - .399912 * Math.cos(g) + .070257 * Math.sin(g) - .006758 * Math.cos(2 * g) + .000907 * Math.sin(2 * g) - .002697 * Math.cos(3 * g) + .00148 * Math.sin(3 * g)) / R;
+  // summer time in Israel: from the Friday before the last Sunday of March to the last Sunday of October
+  const a = last(y, 2, 0); a.setUTCDate(a.getUTCDate() - 2); const dst = D >= a && D < last(y, 9, 0) ? 1 : 0, shift = (eq + 4 * (lo - 30)) / 60 - dst, H = Math.acos(Math.max(-1, Math.min(1, (Math.sin(-.833 * R) - Math.sin(la * R) * Math.sin(decl * R)) / (Math.cos(la * R) * Math.cos(decl * R))))) / R / 15; return { decl, shift, lat: la, rise: 12 - H - shift, set: 12 + H - shift, dst }; }
 // clock-free: hours are solar, 12 is when the sun is highest
 export function sun(hour, decl, north) { const f = LAT * R, d = decl * R, H = (hour - 12) * 15 * R, alt = Math.asin(Math.sin(f) * Math.sin(d) + Math.cos(f) * Math.cos(d) * Math.cos(H)), az = Math.atan2(Math.sin(H), Math.cos(H) * Math.sin(f) - Math.tan(d) * Math.cos(f)), x = -Math.sin(az), z = Math.cos(az), a = north * R; return { alt, x: x * Math.cos(a) - z * Math.sin(a), y: x * Math.sin(a) + z * Math.cos(a) }; }
 export const SEASON = { summer: ['קיץ', 23.44], spring: ['אביב וסתיו', 0], winter: ['חורף', -23.44] };

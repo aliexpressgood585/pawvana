@@ -7,13 +7,14 @@ Done and tested in a browser:
 Open, in this order:
 - [x] Centimetres in every field, with a switch (`units.js`).
 - [ ] Office habits learned from saved projects.
-- [ ] Sun by city and date in the tour. Plumbing sheet.
-- [ ] Missing catalogue pieces. Paint codes.
+- [x] Sun by city and date in the tour (`day` in `sunny.js`). Plumbing sheet (`plumb.js`).
+- [x] Missing catalogue pieces.
+- [ ] Paint codes.
 - [ ] AR on the phone. IFC import. Picture that compares versions.
 
 ## Next
 1. See the big push above.
-3. Missing catalogue pieces: bench, fridge, washer and dryer, oven, air conditioner, crib, ceiling lamp, two-sink kitchen.
+3. (done)
 4. Paint codes for walls, and materials of the office's own beyond flooring.
 5. Slanted walls in PDF files (`reader.js`) and in scans (`scan.js`). Room names and written sizes are not read from scans.
 6. Lamp and plant from a photo come out flat (`photo.js`). A cabinet can be divided into a real one (`divide.js`).

@@ -3,7 +3,7 @@ import { raster, wallInfo, wallOps } from './core.js';
 import { pieces, doors, swing, entrance, polyHit, inPoly, box4, room, widest, cm } from './geo.js';
 // rough prices in shekels of finding out after the work is done
 const COST = { hang: [600, 1800], move: [0, 0], wall: [3500, 12000], window: [2500, 7000], elec: [350, 900], wc: [2500, 9000], join: [1500, 8000], order: [500, 6000] };
-const STORE = /^(closet|wardrobe|cabinet|dresser|unit|kitchen|counter|nightstand|tv|vanity|vanity2)$/, SOFT = /^(plant|plant2|floorlamp|seat|stool|task|lamp)/;
+const STORE = /^(fridge|ovens|washer|washdry|closet|wardrobe|cabinet|dresser|unit|kitchen|counter|nightstand|tv|vanity|vanity2)$/, SOFT = /^(ac|hanglamp|plant|plant2|floorlamp|seat|stool|task|lamp)/;
 export function audit(plan, o = {}) { const Q = o.Q || raster(plan), L = o.L || pieces(plan, Q), D = doors(plan, Q), out = [], solid = L.filter(p => !p.flat && p.low < 1.6), E = entrance(plan, D, plan.lab?.ent);
   const add = (sev, t, say, at, cost, x = {}) => out.push({ sev, t, say, at, cost: COST[cost] || [0, 0], ...x });
   // ---- doors that hit things
