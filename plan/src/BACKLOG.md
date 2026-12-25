@@ -13,13 +13,15 @@ Open, in this order:
 - [x] IFC import from Revit and ArchiCAD (`ifcread.js`), tried on three public Revit models.
 - [x] AR: a USDZ file for iPhone (`ar.js`), opened with the official USD library, not yet on a real iPhone.
 - [x] Writing on scans: room names and sizes (`ocr.js`), so the scale of a scan is found without asking. 24 of 28 test scans; the four with letters of 8 pixels still ask for the width.
-- [ ] Confidence of each wall that was read. Slanted walls in scans.
+- [x] Confidence of each wall that was read, with reasons (`trust.js`).
+- [x] Slanted walls in scans (`slant.js`): ten drawn plans, all rooms closed, angles within a degree.
+- [ ] Slanted walls in a PDF without layers. Curved walls in scans.
 
 ## Next
 1. See the big push above.
 3. (done)
 4. Paint codes for walls, and materials of the office's own beyond flooring.
-5. Slanted walls in PDF files (`reader.js`) and in scans (`scan.js`).
+5. Slanted walls in PDF files without layers (`reader.js`).
 6. Lamp and plant from a photo come out flat (`photo.js`). A cabinet can be divided into a real one (`divide.js`).
    Try `findgrid.js` on real renders from the office.
 7. Video, booklet and quantities for all floors together; a view from above with the floors stacked.
