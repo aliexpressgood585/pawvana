@@ -6,11 +6,13 @@ Done and tested in a browser:
 - [x] Client notes, choices and signature, back to the office in a link (`reply.js`).
 Open, in this order:
 - [x] Centimetres in every field, with a switch (`units.js`).
-- [ ] Office habits learned from saved projects.
+- [x] Office habits learned from saved projects (`habits.js`), comparison with an earlier version.
 - [x] Sun by city and date in the tour (`day` in `sunny.js`). Plumbing sheet (`plumb.js`).
 - [x] Missing catalogue pieces.
 - [ ] Paint codes.
-- [ ] AR on the phone. IFC import. Picture that compares versions.
+- [x] IFC import from Revit and ArchiCAD (`ifcread.js`), tried on three public Revit models.
+- [ ] AR on the phone.
+- [ ] Confidence of each wall that was read. Slanted walls in scans.
 
 ## Next
 1. See the big push above.

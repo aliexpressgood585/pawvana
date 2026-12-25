@@ -47,6 +47,8 @@ On `localhost` the page exposes `window.__t` for browser tests.
 - `lab.js` the window "checks and drawings". Every tool is one entry of `T`: `go()` fills the side panel and sets `ui.over`, `ui.heat`, `ui.tap`, `ui.grab` for the plan in the middle.
   Its numbers come from modules without any page code, which also run in node: `geo.js` (pieces, doors, free ways), `audit.js`, `carry.js` (box search in x, y, angle from the street to the room),
   `elec.js`, `sunny.js`, `noise.js`, `life.js`, `feast.js`, `planset.js` (sheets 1:50, `compare` of two states), `ifc.js` (IFC4). These are estimates and say so on screen. What they keep is `plan.lab`, cleaned by `labdata.js`.
+- `ifcread.js` IFC2x3 and IFC4 to plans, one per storey: walls from the box of their solid, openings through `IFCRELVOIDSELEMENT`, curtain walls as one window, rooms by name; a house at an angle is turned square. Curved walls, stairs and furniture are not read.
+- `units.js` centimetres: fields marked (מ׳) show centimetres and still answer in metres. `habits.js` what is usual in the saved projects.
 - `reply.js` the client's notes, choices and signature. They return in a link (`#r.`), and the office opens it in the browser that holds the project. `finger` in `labdata.js` tells if the plan changed after the approval.
 - `font400.ttf`, `font700.ttf` subset of IBM Plex Sans Hebrew (OFL), renamed as the licence asks.
 - `vault.js` projects and model files in IndexedDB.
