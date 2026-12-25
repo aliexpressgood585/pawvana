@@ -48,6 +48,7 @@ On `localhost` the page exposes `window.__t` for browser tests.
   Its numbers come from modules without any page code, which also run in node: `geo.js` (pieces, doors, free ways), `audit.js`, `carry.js` (box search in x, y, angle from the street to the room),
   `elec.js`, `sunny.js`, `noise.js`, `life.js`, `feast.js`, `planset.js` (sheets 1:50, `compare` of two states), `ifc.js` (IFC4). These are estimates and say so on screen. What they keep is `plan.lab`, cleaned by `labdata.js`.
 - `ifcread.js` IFC2x3 and IFC4 to plans, one per storey: walls from the box of their solid, openings through `IFCRELVOIDSELEMENT`, curtain walls as one window, rooms by name; a house at an angle is turned square. Curved walls, stairs and furniture are not read.
+- `passport.js` two A4 pages for the client from all the checks. `ral.js` nearest RAL shade (approximate screen values).
 - `ocr.js` the writing on a scan: finds groups of letters (also sideways), reads them with Tesseract from `../ocr` (Hebrew words, digits), matches known room names; `scaleOf` gets the scale from the sizes alone. Test: `test/ocr.py`.
 - `ar.js` the house as USDZ, small or in full size.
 - `units.js` centimetres: fields marked (מ׳) show centimetres and still answer in metres. `habits.js` what is usual in the saved projects.

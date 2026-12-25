@@ -9,7 +9,7 @@ Open, in this order:
 - [x] Office habits learned from saved projects (`habits.js`), comparison with an earlier version.
 - [x] Sun by city and date in the tour (`day` in `sunny.js`). Plumbing sheet (`plumb.js`).
 - [x] Missing catalogue pieces.
-- [ ] Paint codes.
+- [x] Nearest RAL shade (`ral.js`), house passport for the client (`passport.js`).
 - [x] IFC import from Revit and ArchiCAD (`ifcread.js`), tried on three public Revit models.
 - [x] AR: a USDZ file for iPhone (`ar.js`), opened with the official USD library, not yet on a real iPhone.
 - [x] Writing on scans: room names and sizes (`ocr.js`), so the scale of a scan is found without asking. 24 of 28 test scans; the four with letters of 8 pixels still ask for the width.
