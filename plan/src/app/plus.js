@@ -28,10 +28,12 @@ export function pickUnit({ span, arcs, declared, imperial }) {
 }
 
 export function extent(plan) {
-  const x = plan.walls.flatMap((w) => [w.x1, w.x2]), y = plan.walls.flatMap((w) => [w.y1, w.y2]);
-  if (!x.length) return [0, 0];
-  const t = Math.max(...plan.walls.map((w) => w.t));
-  return [Math.max(...x) - Math.min(...x) + t, Math.max(...y) - Math.min(...y) + t];
+  let a = 1e9, b = 1e9, c = -1e9, d = -1e9;
+  for (const w of plan.walls) {
+    const L = Math.hypot(w.x2 - w.x1, w.y2 - w.y1) || 1, nx = (Math.abs(w.y2 - w.y1) / L) * w.t / 2, ny = (Math.abs(w.x2 - w.x1) / L) * w.t / 2;
+    a = Math.min(a, w.x1 - nx, w.x2 - nx); c = Math.max(c, w.x1 + nx, w.x2 + nx); b = Math.min(b, w.y1 - ny, w.y2 - ny); d = Math.max(d, w.y1 + ny, w.y2 + ny);
+  }
+  return c < a ? [0, 0] : [c - a, d - b];
 }
 // null when the measurements look like a real building, otherwise a reason
 export function implausible(plan) {

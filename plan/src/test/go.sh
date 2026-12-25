@@ -1,0 +1,1 @@
+cd /home/claude/bank; ESB=$(ls /home/claude/film/node_modules/.bin/esbuild); $ESB run.js --bundle --outfile=w/run.js --external:three 2>&1 | grep -A5 ERROR; curl -s -o /dev/null localhost:4191 || (setsid nohup python3 -m http.server 4191 >/dev/null 2>&1 &) ; sleep 1; python3 run.py "$@" 2>&1 | grep -v "agent-proxy\|google"

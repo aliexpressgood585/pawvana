@@ -6,5 +6,7 @@ let moved; const move = () => moved ||= (async () => { const o = old(), k = Obje
 export async function all() { try { await move(); const db = await open(); return await new Promise((r, j) => { const o = [], q = db.transaction('projects').objectStore('projects').openCursor(); q.onsuccess = () => { const c = q.result; if (c) { o.push([c.key, c.value]); c.continue(); } else r(o); }; q.onerror = () => j(q.error); }); } catch { return Object.entries(old()); } }
 export async function put(id, doc) { try { await move(); await run('projects', 'readwrite', s => s.put(doc, id)); navigator.storage?.persist?.().catch(() => { }); return true; } catch { const a = old(); a[id] = doc; const ks = Object.keys(a).sort((x, y) => a[y].at - a[x].at); for (let n = Math.min(40, ks.length); n > 0; n--) { try { localStorage.setItem('plan3d-all', JSON.stringify(Object.fromEntries(ks.slice(0, n).map(k => [k, a[k]])))); return true; } catch { } } return false; } }
 export async function del(id) { try { await run('projects', 'readwrite', s => s.delete(id)); } catch { const a = old(); delete a[id]; try { localStorage.setItem('plan3d-all', JSON.stringify(a)); } catch { } } }
+export const files = pre => run('files', 'readonly', s => s.getAllKeys(IDBKeyRange.bound(pre, pre + '\uffff'))).catch(() => []);
+export const drop = id => run('files', 'readwrite', s => s.delete(id)).catch(() => { });
 export const file = id => run('files', 'readonly', s => s.get(id)).catch(() => null);
 export const keep = (id, v) => run('files', 'readwrite', s => s.put(v, id)).then(() => true, () => false);
