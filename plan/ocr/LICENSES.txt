@@ -1,0 +1,3 @@
+tesseract.js 7.0.0, tesseract.js-core 6.1.2, Tesseract OCR and its trained data (heb, eng): Apache License 2.0, http://www.apache.org/licenses/LICENSE-2.0
+Packages of the trained data (@tesseract.js-data): MIT
+Files: worker.js, tesseract.js, core.js are the published builds, unchanged.
