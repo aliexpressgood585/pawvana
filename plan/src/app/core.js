@@ -47,9 +47,9 @@ export function samplePlan() {
 }
 
 export function roomType(n) {
-  const T = [['bath', /רחצ|אמבט|שירות|מקלח|bath|toilet|wc|shower/i], ['kitchen', /מטבח|kitchen/i], ['dining', /אוכל|dining/i], ['balcony', /מרפסת|גינה|פטיו|balcon|terrace|patio/i],
-    ['living', /סלון|סטודיו|great room|family|טרקלין|מגורים|אורחים|living|lounge|salon|פינת ישיבה|לאונג|המתנה|קבלה|reception/i], ['office', /עבודה|משרד|מנהל|הנהלה|מזכיר|אדמיניסט|ישיבות|office|study/i], ['store', /מחסן|מזווה|מזוה|pantry|ארונות|כביסה|שירותים|laundry|storage|closet/i],
-    ['big', /חנות|אולם תצוגה|shop|store\b|היכל|תפילה|מדרש|אולם|אודיטור|עזרת|ספרי|סיפרי|חלל כפול|auditor|sanctuary|gallery|library/i], ['lift', /מעלית|elevator|\blift/i], ['steps', /מדרגות|stairs/i], ['hall', /רחבת|רחבה|מסדרון|מבואה|כניסה|הול|פרוזדור|לובי|hall|corridor|entry|foyer/i], ['master', /הורים|master/i], ['bed', /חדר|שינה|ילדים|ממ|bed|room/i]];
+  const T = [['bath', /רחצ|אמבט|שירות|מקלח|bath|toilet|\bwc\b|shower|(?<![a-z])ba[nñ]o|banheiro|toilette|badezimmer|^bad\b|salle de bain|lavabo|санузел|ванн/i], ['kitchen', /מטבח|kitchen|cocina|cozinha|cuisine|k[uü]che|cucina|mutfak|кухн/i], ['dining', /אוכל|dining|comedor|sala de jantar|salle [aà] manger|esszimmer/i], ['balcony', /מרפסת|גינה|פטיו|balc[oó]n|terrace|terraza|varanda|sacada|terrasse|patio/i],
+    ['living', /סלון|סטודיו|great room|family|טרקלין|מגורים|אורחים|living|lounge|sal[oó]n|(?<![a-z])sala(?![a-z])|s[eé]jour|wohnzimmer|гостин|פינת ישיבה|לאונג|המתנה|קבלה|reception/i], ['office', /עבודה|משרד|מנהל|הנהלה|מזכיר|אדמיניסט|ישיבות|office|study|estudio|escrit[oó]rio|bureau|arbeitszimmer/i], ['store', /מחסן|מזווה|מזוה|pantry|ארונות|כביסה|שירותים|laundry|lavander[ií]a|lavadero|dep[oó]sito|storage|closet|abstell/i],
+    ['big', /חנות|אולם תצוגה|shop|store\b|היכל|תפילה|מדרש|אולם|אודיטור|עזרת|ספרי|סיפרי|חלל כפול|auditor|sanctuary|gallery|library/i], ['lift', /מעלית|elevator|\blift/i], ['steps', /מדרגות|stairs/i], ['hall', /רחבת|רחבה|מסדרון|מבואה|כניסה|הול|פרוזדור|לובי|hall|corridor|entry|foyer|pasillo|circula[cç]|corredor|couloir|entr[eé]e|flur|diele|vest[ií]bulo|коридор|прихож/i], ['master', /הורים|master|principal|su[ií]te/i], ['bed', /חדר|שינה|ילדים|ממ|bed|room|dormitorio|habitaci|rec[aá]mara|quarto|chambre|schlafzimmer|kinderzimmer|zimmer|спальн/i]];
   for (const [t, r] of T) if (r.test(n)) return t;
   return 'other';
 }
