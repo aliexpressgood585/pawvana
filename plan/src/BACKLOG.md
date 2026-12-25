@@ -11,7 +11,7 @@ Open, in this order:
 - [x] Missing catalogue pieces.
 - [ ] Paint codes.
 - [x] IFC import from Revit and ArchiCAD (`ifcread.js`), tried on three public Revit models.
-- [ ] AR on the phone.
+- [x] AR: a USDZ file for iPhone (`ar.js`), opened with the official USD library, not yet on a real iPhone.
 - [ ] Confidence of each wall that was read. Slanted walls in scans.
 
 ## Next
