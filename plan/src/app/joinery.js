@@ -11,7 +11,7 @@ const r1 = v => Math.round(v * 10) / 10, mm = v => { const q = Math.round(v * 10
 export const FIT = { hang: 'תלייה', shelves: 'מדפים', drawers: 'מגירות ותלייה', long: 'תלייה ארוכה' };
 export const hingeCount = (h, kg) => Math.max(h <= 890 ? 2 : h <= 1600 ? 3 : h <= 2100 ? 4 : h <= 2400 ? 5 : 6, kg <= 6.6 ? 2 : kg <= 11.8 ? 3 : kg <= 15.6 ? 4 : 5);
 
-class Work { constructor(kind, name, W, H, D, S) { Object.assign(this, { kind, name, W: r1(W), H: r1(H), D: r1(D), S, parts: [], hw: [], checks: [], notes: [], must: [], rails: [], mods: [], dims: { fx: [], fy: [], ix: [], iy: [], z: [] } }); }
+export class Work { constructor(kind, name, W, H, D, S) { Object.assign(this, { kind, name, W: r1(W), H: r1(H), D: r1(D), S, parts: [], hw: [], checks: [], notes: [], must: [], rails: [], mods: [], dims: { fx: [], fy: [], ix: [], iy: [], z: [] } }); }
   board(n, mat, b, o = {}) { const s = b.slice(3), ax = o.ax ?? s.indexOf(Math.min(...s)), g = o.g ?? (ax === 1 ? 0 : 1), p = { n, mat, b: b.map(r1), ax, g, q: 3 - ax - g, e: o.e || [], cut: (o.cut || []).map(c => c.map(r1)), holes: [], lay: o.lay || 'in', add: o.add?.map(c => c.map(r1)) }; this.parts.push(p); return p; }
   shape(n, mat, body, b, o = {}) { const p = { n, mat, b: b.map(r1), body, ax: 2, g: o.g ?? 0, q: 1, e: [], cut: [], holes: [], lay: o.lay || 'out', len: o.len, sec: o.sec, poly: o.poly }; p.q = 3 - p.ax - p.g; this.parts.push(p); return p; }
   buy(n, q, spec = '', u = 'יח׳') { const k = this.hw.find(h => h.n === n && h.spec === spec && h.u === u); if (k) k.q = r1(k.q + q); else this.hw.push({ n, q: r1(q), spec, u }); }
@@ -113,13 +113,14 @@ export function finish(w) { const S = w.S, GR = []; for (const p of w.parts) { c
 
 // ---- which piece of the plan is joinery, and with what sizes
 const get = { closet: a => [a[0] ?? 1.8, a[1] ?? .6, a[2] ?? 2.35], wardrobe: a => [a[0] ?? 1.8, .62, 2.4], cabinet: a => [a[0] ?? 1.8, a[1] ?? .4, a[2] ?? 2.6] };
-export const KINDS = new Set(['unit', 'closet', 'wardrobe', 'cabinet', 'shelf', 'kitchen', 'counter', 'island', 'island2', 'vanity', 'vanity2', 'basin', 'basin2', 'dresser', 'nightstand', 'tv', 'desk2', 'bunk']);
+export const KINDS = new Set(['unit', 'closet', 'wardrobe', 'cabinet', 'shelf', 'kitchen', 'counter', 'island', 'island2', 'vanity', 'vanity2', 'basin', 'basin2', 'dresser', 'nightstand', 'tv', 'desk2', 'bunk', 'made']);
+let MW = null; export const readyMade = async () => { MW ||= (await import('./madewood.js')).madeWork; };
 export function make(k, a, cfg = {}, set = {}, name = '') { const S = { ...BASE, ...set }, n = (v, d) => mm(Number.isFinite(v) ? v : d); let w; switch (k) {
     case 'unit': w = unit(n(a[0], 2.4), n(a[1], .6), n(a[2], 2.4), S, cfg, name); break; case 'closet': case 'wardrobe': { const g = get[k](a); w = wardrobe(mm(g[0]), mm(g[1]), mm(g[2]), S, cfg, name); break; } case 'cabinet': { const g = get.cabinet(a); w = library(mm(g[0]), mm(g[1]), mm(g[2]), S, cfg, name); break; } case 'shelf': w = openShelf(1000, 300, 2000, S, cfg, name); break;
     case 'kitchen': w = kitchen(n(a[0], 3.6), a[1] !== false, cfg.ty, S, name); break; case 'counter': w = counter(n(a[0], 2), n(a[1], .6), cfg.ty, S, name); break; case 'island': w = island(1900, 900, S, name); break; case 'island2': w = island(n(a[0], 1.8), n(a[1], .9), S, name); break;
     case 'vanity': case 'vanity2': case 'basin': case 'basin2': { const W = k === 'vanity' ? 950 : k === 'basin' ? 500 : n(a[0], k === 'basin2' ? .5 : .95), D = k === 'vanity' ? 500 : k === 'basin' ? 360 : n(a[1], k === 'basin2' ? .4 : .5); w = chest(W, D, 835, S, cfg, name, { kind: 'vanity', y: 380, hb: 420, cols: Math.max(1, Math.round(W / 500)), rows: 2, hang: true, top: 35, back: 12, rails: true }); break; }
     case 'dresser': { const W = n(a[0], 1.2), D = n(a[1], .45); w = chest(W, D, 740, S, cfg, name, { y: 140, hb: 600, cols: Math.max(1, Math.round(W / 600)), rows: 2, legs: 140 }); break; } case 'nightstand': w = chest(n(a[0], .46), n(a[1], .4), 480, S, cfg, name, { y: 140, hb: 340, cols: 1, rows: 2, legs: 140 }); break; case 'tv': w = chest(2200, 420, 520, S, cfg, name, { y: 200, hb: 320, cols: 3, rows: 1, hang: true }); break;
-    case 'desk2': { const A = n(a[0], 1.2), B = n(a[1], .5); w = desk(Math.max(A, B), Math.min(A, B), n(a[2], .75), S, name); } break; case 'bunk': w = bunk(n(a[0], 2.56), n(a[1], 1), n(a[2], 1.85), !!a[3], S, name); break; default: return null; } w.k = k; return finish(w); }
+    case 'desk2': { const A = n(a[0], 1.2), B = n(a[1], .5); w = desk(Math.max(A, B), Math.min(A, B), n(a[2], .75), S, name); } break; case 'bunk': w = bunk(n(a[0], 2.56), n(a[1], 1), n(a[2], 1.85), !!a[3], S, name); break; case 'made': w = MW ? MW(a, cfg, S, name) : null; if (!w) return null; break; default: return null; } w.k = k; return finish(w); }
 export { mm };
 export const makeDoor = (len, head, t, cfg, set, name, hand) => finish(door(mm(len), mm(head), mm(t), cfg || {}, { ...BASE, ...set }, name, hand));
 

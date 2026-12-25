@@ -14,6 +14,11 @@ def worker(name,src,mod):
     # minify the worker on its own
     m=subprocess.run(['npx','esbuild',L+'src/'+name,'--minify','--target=safari16','--legal-comments=none'],cwd=L,check=True,capture_output=True,text=True).stdout
     open(L+f'src/{mod}.js','w').write('export default '+json.dumps(m,ensure_ascii=False)+';')
+def bundled(name,mod):
+    # a worker with its imports, as one text
+    m=subprocess.run(['npx','esbuild','src/'+name,'--bundle','--format=iife','--minify','--target=safari16','--legal-comments=none','--define:import.meta.url="https://plan.invalid/"'],cwd=L,check=True,capture_output=True,text=True).stdout
+    open(L+f'src/{mod}.js','w').write('export default '+json.dumps(m,ensure_ascii=False)+';')
+bundled('segwork.js','segtext');bundled('fitwork.js','fittext')
 worker('bake.js',0,'baketext');worker('texgen.js',0,'gentext');worker('rt.js',0,'rttext')
 sub(L+'src/scene.js',[("const src = await (await fetch(new URL('./bake.js', import.meta.url))).text();","const src = BAKE;")])
 s=open(L+'src/scene.js').read();open(L+'src/scene.js','w').write("import BAKE from './baketext.js';\n"+s)

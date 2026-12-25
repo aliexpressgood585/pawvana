@@ -96,3 +96,13 @@ Many drawings are printed with their letters as strokes, so no size can be read.
 
 ## A look from an inspiration photo
 `insight.js` reads colours, materials and light from a photo (OKLab clusters, roles by place and shape: wall, joinery, cloths, accent, floor, rug, drape; wallpaper, ribs, brass). `inspire.js` turns that into a style for the full render, with a window where every colour can be corrected by a touch on the photo. `match()` sets brightness, warmth and contrast of the finished render towards the photo. Furniture and measures stay those of the plan. Saved on the device only (`plan3d-insp`). Weak point: a floor that is hardly seen in the photo.
+
+## A piece taken out of a photograph
+`capture.js` is the window: touch a piece, only it is cut out, it is built as a solid body. Everything runs on the device.
+- `segment.js` (worker `segwork.js`): YOLOX-s finds furniture, MobileSAM cuts the outline; both Apache 2.0, weights as 8-bit whole numbers in `../seg` (21 MB, once, kept with the Cache API). ONNX Runtime Web (MIT) runs them on one thread.
+- `made.js`: item kind `made`, families in `f` (sofa, arm, chair, bed, table, low, pouf, box, clad, turn, plate), sizes in `a`, details in `q`. Every part can change.
+- `fit.js` (worker `fitwork.js`): finds camera, proportions and details together by drawing the piece many times and comparing outline and inner lines (CMA-ES). `STARTS` are the variants tried first.
+- `skin.js`: the photograph, without its light and shade, laid over the body from the place it was taken; hidden faces are mirrored or plain. Whole faces only.
+- `madewood.js`: boards, rails, cushions and fittings for the joinery window. Always marked as preliminary.
+- A cabinet goes on to `divide.js` after its corners were checked by hand. Shower, toilet, tub, washbasin and plants come from the library.
+Tried on 28 product photos and a few renders: outline covered 88 to 97% for sofas, 89 to 96% for beds, 55 to 85% for chairs and tables with thin legs. One picture never shows the back, so the piece is not a copy; for that a GLB from the maker is needed. The number of panels in `clad` is a guess.

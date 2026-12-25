@@ -1,0 +1,3 @@
+YOLOX-s (Megvii) and MobileSAM (Chaoning Zhang et al.): Apache License 2.0, https://www.apache.org/licenses/LICENSE-2.0
+Weights were converted to 8-bit whole numbers.
+ONNX Runtime Web (Microsoft): MIT License.
