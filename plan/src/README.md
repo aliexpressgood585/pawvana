@@ -91,3 +91,5 @@ Checked on about 100 real files from public GitHub repositories; they are not ke
 
 ## PDF files whose text is only lines
 Many drawings are printed with their letters as strokes, so no size can be read. `reader.js` `paperScale()` then takes the standard sheet scale (1:50, 1:100...) nearest to the one the doors suggest, and calls it certain only when the openings come out round. Dashed door swings are joined (`dashArcs`), pattern dots are dropped (`undot`). Measured on 62 real drawings turned into such a PDF and compared with the same file read as DXF: 48 come out the same.
+
+`even.js` is the last step of a full render: patches wider than the noise filter of a tile can see are smoothed in the light alone, with the colour of the surface divided out and both sides weighted the same, so textures and edges stay sharp. `window.__even = 0` turns it off for a test.
